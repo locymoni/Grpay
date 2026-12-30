@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#e5f7ff">
+<title>GURZIVAN PAY</title>
+<style>
+:root{--g:#087fb5;--g2:#35b9ef;--dark:#073b62;--mint:#e8f7ff;--ink:#123c56;--muted:#587b91;--glass:rgba(255,255,255,.82);--line:rgba(28,139,190,.2);--shadow:0 18px 45px rgba(12,104,158,.17)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Tahoma,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 4%,#fff 0,transparent 27%),radial-gradient(circle at 88% 17%,#a9e4ff 0,transparent 34%),linear-gradient(135deg,#effaff,#cdeeff 52%,#f8fdff);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,120,180,.14) 1px,transparent 1px);background-size:23px 23px;opacity:.35}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.app{max-width:520px;margin:auto;min-height:100vh;position:relative;padding-bottom:112px}
+header{position:sticky;top:0;z-index:30;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(238,250,255,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;min-width:0;flex:1}
+.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#63d4ff,#0875ad);display:grid;place-items:center;color:white;font-size:19px;font-weight:1000;flex-shrink:0}
+.brand small{display:block;font-size:7.5px;color:var(--muted);letter-spacing:1px;margin-top:2px}
+.head-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:var(--glass);border:1px solid white;box-shadow:4px 4px 10px #98cbb177,-4px -4px 10px #fff;color:var(--g);font-size:20px;display:grid;place-items:center;flex-shrink:0}
+.iconbtn.hide,.hide{display:none!important}
+main{padding:16px}
+.glass{background:var(--glass);backdrop-filter:blur(18px);border:1px solid #ffffffc9;border-radius:23px;box-shadow:var(--shadow),inset 1px 1px 0 #fff;padding:16px;margin-bottom:15px}
+.hero{background:linear-gradient(135deg,#087fb5,#26b8ed 55%,#8cddff);color:white;position:relative;overflow:hidden;border:1px solid #ffffff80;border-radius:23px;padding:16px;margin-bottom:15px}
+.hero h2{margin:0 0 5px;font-size:20px;font-weight:900}
+.hero p{margin:0;color:#e6f8ff;font-size:12px}
+.balancecard{margin-top:17px;padding:14px;border-radius:18px;background:linear-gradient(145deg,#ffffff2e,#ffffff12);border:1px solid #ffffff65}
+.balance-label{font-size:11px;color:#e6f8ff}
+.balance-value{font-size:30px;font-weight:900;margin:7px 0}
+.balance-sub{font-size:11px;color:#e6f8ff;display:flex;justify-content:space-between;align-items:center}
+.pill{border-radius:30px;padding:7px 11px;background:#ffffff2b;color:white;border:1px solid #ffffff66;font-size:11px}
+.secure-pill{display:inline-flex;align-items:center;gap:4px;border-radius:30px;padding:7px 13px;background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5);font-size:11px;font-weight:800}
+.section-title{font-weight:900;font-size:16px;margin:18px 3px 11px;display:flex;align-items:center;justify-content:space-between}
+.section-title small{font-weight:500;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{min-height:116px;padding:15px 12px;border-radius:20px;background:linear-gradient(145deg,#fff,#e4f7ff);border:1px solid white;box-shadow:7px 7px 17px #a8d7ef88,-6px -6px 16px #fff;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+.tile-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:24px;color:white;background:linear-gradient(145deg,#35b9ef,#0875ad);overflow:hidden}
+.tile-icon img{width:100%;height:100%;object-fit:contain;background:#fff;padding:4px}
+.tile b{font-size:13px;font-weight:900}
+.tile small{font-size:10px;color:var(--muted)}
+.btn{padding:13px 17px;border-radius:16px;color:white;font-weight:800;font-size:13px;background:linear-gradient(145deg,#20b4ec,#0874ad);box-shadow:0 8px 18px #087fb533}
+.btn.secondary{background:linear-gradient(145deg,#e8f8ff,#c9edff);color:#075b87;border:1px solid #9ed8f2}
+.btn.danger{background:linear-gradient(145deg,#ff8e8e,#d83f54)}
+.btn.small{padding:9px 12px;font-size:12px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+.muted{color:var(--muted);font-size:12px}
+.field{margin:11px 0}
+.field label{display:block;font-size:12px;font-weight:800;margin:0 3px 7px}
+.field input,.field select,.field textarea{width:100%;padding:14px;border-radius:15px;border:1px solid #fff;background:linear-gradient(145deg,#f9fdff,#e5f4fc);box-shadow:inset 3px 3px 7px #b6d4e488,inset -3px -3px 7px #fff;outline:none;color:var(--ink);font-size:13px}
+.bankcard{position:relative;isolation:isolate;overflow:hidden;perspective:1000px;margin:12px 0;padding:19px;border-radius:23px;min-height:190px;color:#fff;background:linear-gradient(135deg,#062c4b 0%,#087fb5 48%,#39c5f2 100%);border:1px solid #ffffff88;box-shadow:0 18px 35px #063b6266,inset 0 1px 1px #ffffff88,inset 0 -9px 20px #001e3c55;transform:translateZ(0)}.bankcard:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;border:1px solid #ffffff38;border-radius:50%;top:-125px;left:-55px;box-shadow:0 0 0 18px #ffffff0c,0 0 0 38px #ffffff0a}.bankcard:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,transparent 25%,#ffffff20 48%,transparent 68%);pointer-events:none}.bankcard .copybtn{background:#ffffff24;color:#fff;border:1px solid #ffffff66;box-shadow:0 4px 12px #001e3c33}
+.card3d-wrap{perspective:1300px;margin:12px 0;filter:drop-shadow(0 20px 30px rgba(7,59,98,.35))}
+.card3d{position:relative;width:100%;height:220px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,.9,.3,1.1);cursor:pointer;transform:rotateX(4deg) rotateY(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.card3d.flipped{transform:rotateY(180deg)}
+.card3d-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:18px;color:white;background:linear-gradient(135deg,#0b3d62 0%,#087fb5 40%,#35b9ef 75%,#8cddff 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -8px 18px rgba(0,0,0,.25),0 12px 25px rgba(7,59,98,.4);overflow:hidden;border:1px solid rgba(255,255,255,.4)}
+.card3d-back{transform:rotateY(180deg);background:linear-gradient(135deg,#052b44 0%,#0a5b85 50%,#2196d3 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 12px 25px rgba(0,0,0,.4)}
+.card3d .chip{width:42px;height:32px;border-radius:8px;background:linear-gradient(135deg,#f5d87a,#c99b43 60%,#8a6b1f);margin:14px 0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.card3d .number{font-size:18px;letter-spacing:2.5px;direction:ltr;text-align:right;font-weight:800}
+.card3d .holder{font-size:13px;margin-top:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.card3d .bank{font-size:11px;color:#d7f0ff;margin-top:2px}
+.card3d-back .pw{font-size:26px;letter-spacing:8px;direction:ltr;text-align:center;font-weight:900;margin:18px 0;background:rgba(255,255,255,.18);border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,.3)}
+.card3d-back .cvv{font-size:11px;color:#d7f0ff;text-align:center}
+.card-balance{margin-top:10px;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);font-size:12.5px;line-height:1.9}
+.card-user{display:flex;align-items:center;gap:9px;margin-top:9px}
+.card-user img,.card-user .card-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #ffffffaa;display:grid;place-items:center;background:#ffffff30;color:#fff;font-weight:900}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#eefafff5;backdrop-filter:blur(20px);border-top:1px solid #fff;z-index:40}
+nav button{background:transparent;color:#6f94a8;font-size:11px;font-weight:700;display:grid;gap:4px;justify-items:center;padding:8px 12px;border-radius:16px;transition:all .28s cubic-bezier(.34,1.56,.64,1)}
+nav button span{font-size:27px;transition:all .28s cubic-bezier(.34,1.56,.64,1)}
+nav button.active{color:#087fb5;background:linear-gradient(145deg,#ffffff,#e3f6ff);box-shadow:0 4px 12px #a8d7ef66}
+nav button.active span{transform:translateY(-3px) scale(1.15)}
+.page{display:none}
+.page.active{display:block}
+.notice{font-size:11px;line-height:1.8;padding:11px;border-radius:14px;background:#fff9df;color:#765a16;border:1px solid #ffedac}
+.menu-overlay{position:fixed;inset:0;z-index:150;background:linear-gradient(160deg,#073b62e8,#087fb5e0,#26b8ede0);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:60px 18px 24px;opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto}
+.menu-overlay.show{opacity:1;pointer-events:auto}
+.menu-avatar{width:92px;height:92px;border-radius:50%;overflow:hidden;border:4px solid #ffffff88;display:grid;place-items:center;font-size:36px;font-weight:900;color:#fff;background:linear-gradient(145deg,#35b9ef,#0875ad);flex-shrink:0;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.menu-avatar img{width:100%;height:100%;object-fit:cover}
+.menu-name{color:#fff;font-size:19px;font-weight:900;margin-top:4px}
+.menu-email{color:#e0f6ff;font-size:11px}
+.menu-list{width:min(340px,90vw);display:grid;gap:8px;max-height:58vh;overflow-y:auto;padding:4px}
+.menu-item{display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:800;text-align:right}
+.menu-item .mi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:linear-gradient(145deg,#ffffff,#d9f2ff);color:#0875ad;flex-shrink:0}
+.menu-item.logout{background:rgba(255,80,90,.22)}
+.menu-close{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:21px;border:1px solid rgba(255,255,255,.4);z-index:2}
+.dialog-overlay{position:fixed;inset:0;z-index:220;background:rgba(6,61,45,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
+.dialog-overlay.show{display:flex}
+.dialog{width:min(400px,92vw);background:linear-gradient(145deg,#f7fdff,#e4f6ff);border-radius:24px;padding:22px 20px;text-align:center}
+.dialog-icon{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;font-size:32px;color:#fff;background:linear-gradient(145deg,#35b9ef,#0875ad)}
+.dialog-title{font-size:17px;font-weight:900;margin:0 0 8px}
+.dialog-text{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 16px}
+.dialog-actions{display:flex;gap:10px}
+.dialog-actions .btn{flex:1}
+.net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 12px}
+.net-card{position:relative;border-radius:16px;padding:9px 6px;background:linear-gradient(145deg,#fff,#e9f8ff);border:2px solid #fff;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px;justify-content:center}
+.net-card.on{border-color:#16a8e5;outline:3px solid #16a8e533;background:linear-gradient(145deg,#f2fbff,#dcf3ff)}
+.net-logo{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;overflow:hidden;background:#fff}
+.net-logo img{width:100%;height:100%;object-fit:contain;background:#fff;padding:4px}
+.net-name{font-size:10.5px;font-weight:800;color:#123c56;text-align:center}
+.net-card .tick{position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;background:#16a8e5;color:#fff;display:none;place-items:center;font-size:12px}
+.net-card.on .tick{display:grid}
+.modalback{position:fixed;inset:0;background:rgba(15,28,35,.66);backdrop-filter:blur(9px);z-index:100;display:none;align-items:center;justify-content:center;padding:12px}
+.modalback.show{display:flex}
+.modal{width:min(520px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:26px;padding:20px 17px 24px;box-shadow:0 24px 75px #0005}
+.modalhead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:15px;margin-bottom:12px}
+.x{background:#d9f0fb;color:#0875ad;border-radius:50%;width:34px;height:34px;font-size:19px}
+.listitem{padding:13px;border-radius:15px;background:#ffffffb8;border:1px solid white;margin:8px 0}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#d9f3ff;color:#0875ad;font-weight:700}
+.tag.warn{background:#fff5df;color:#9b6500}
+.tag.bad{background:#ffe9eb;color:#b42335}
+.support{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:16px;background:linear-gradient(145deg,#fff,#e5f6ff);margin:9px 0;border:1px solid #b9e5f7}
+.calc{background:linear-gradient(145deg,#073b62,#087fb5);padding:15px;border-radius:21px;color:white}
+.calcdisplay{height:62px;background:#002e4055;border:1px solid #ffffff33;border-radius:13px;margin-bottom:12px;padding:13px;text-align:left;direction:ltr;font-size:25px;overflow:hidden}
+.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calcgrid button{height:48px;border-radius:13px;background:linear-gradient(145deg,#ffffff,#d9f2ff);color:#075b87;font-weight:900}
+.calcgrid button.op{background:linear-gradient(145deg,#a7e8ff,#37b9ef)}
+.calcgrid button.eq{background:linear-gradient(145deg,#ffe8a4,#eabf55)}
+.loginwrap{min-height:78vh;display:grid;align-items:center}
+.loginbox{text-align:center;padding:23px}
+.loginlogo{width:90px;height:90px;margin:0 auto 15px;border-radius:30px;background:linear-gradient(145deg,#63d4ff,#0875ad);display:grid;place-items:center;color:white;font-size:38px;font-weight:1000}
+.toast{position:fixed;top:78px;left:50%;transform:translateX(-50%) translateY(-15px);opacity:0;pointer-events:none;z-index:300;background:#074b6b;color:white;padding:13px 20px;border-radius:15px;font-size:13px;font-weight:700;transition:.3s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.receipt-list{display:grid;gap:12px;margin-top:14px}
+.receipt-entry{border-radius:21px;padding:15px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(222,244,255,.88));border:1px solid #fff;margin-bottom:10px}
+.receipt-entry-top,.receipt-entry-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.receipt-entry-title{font-weight:900;font-size:14px}
+.receipt-entry-meta{font-size:11px;color:#587b91;margin-top:6px}
+.receipt-entry-amount{font-size:17px;font-weight:900;color:#0875ad;white-space:nowrap}
+.receipt-open{margin-top:11px;width:100%;border-radius:12px;padding:11px;background:linear-gradient(145deg,#20b4ec,#0874ad);color:white;font-weight:800;font-size:12px}
+.receipt-tracking{font-family:monospace;font-size:12px;letter-spacing:2px;background:#087fb515;color:#0875ad;padding:4px 8px;border-radius:8px;border:1px dashed #087fb555;cursor:pointer}
+.gp-receipt{direction:rtl;color:#103b55;background:#f6fbff;border:1px solid #9bd3ec;border-radius:22px;padding:18px;box-shadow:0 14px 30px #176f9c33,inset 0 1px #fff;position:relative;overflow:hidden}
+.gp-receipt-brand{text-align:center;padding:4px 0 10px;border-bottom:1px dashed #78b8d8}
+.gp-receipt-logo{width:44px;height:44px;margin:0 auto 7px;border-radius:15px;display:grid;place-items:center;color:white;font-size:21px;font-weight:900;background:linear-gradient(145deg,#63d4ff,#0875ad)}
+.gp-receipt-brand strong{display:block;font-size:17px;font-weight:900;color:#103b55}
+.gp-receipt-brand small{font-size:10.5px;color:#285e79}
+.gp-receipt-statusline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:10px 2px;border-top:1px solid #9ad0ea;border-bottom:1px solid #9ad0ea}
+.gp-receipt-statusword{font-size:16px;font-weight:900;color:#087f52}
+.gp-receipt-status-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#e3f8ec;color:#087f52;font-size:30px;font-weight:900;border:1px solid #a8e0bd}
+.gp-receipt-amount{text-align:center;padding:12px 6px 10px;border-bottom:1px dashed #78b8d8}
+.gp-receipt-amount small{display:block;color:#285e79;font-size:10.5px}
+.gp-receipt-amount strong{display:block;font-size:24px;color:#103b55;margin:6px 0;font-weight:900}
+.gp-receipt-amount em{font-style:normal;font-size:11.5px;color:#285e79}
+.gp-receipt-rows{padding:6px 0}
+.gp-receipt-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(120,184,216,.35);font-size:12px;color:#103b55}
+.gp-receipt-row span:first-child{color:#285e79;flex-shrink:0}
+.gp-receipt-row b{text-align:left;overflow-wrap:anywhere;max-width:65%}
+.gp-receipt-foot{text-align:center;border-top:1px dashed #78b8d8;padding-top:10px;color:#285e79;font-size:10.5px;line-height:1.8}
+.gp-receipt-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.gp-receipt-actions button{flex:1;min-width:98px;min-height:42px}
+.copybtn{background:#e5f6ff;color:#0875ad;border:1px solid #a9ddf4;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:800}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;background:linear-gradient(145deg,#35b9ef,#0875ad);flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.imgpreview{max-width:100%;border-radius:14px;margin-top:8px}
+.order-card{border-radius:18px;padding:14px;background:linear-gradient(145deg,#fff,#e9f8ff);border:1px solid #fff;margin:10px 0}
+.order-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.order-actions button{flex:1;min-width:110px}
+.order-meta{font-size:12px;color:#587b91;line-height:1.9;overflow-wrap:anywhere}
+.status-lock{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;padding:7px 12px;border-radius:20px;background:#d9f3ff;color:#0875ad}
+.status-lock.bad{background:#ffe9eb;color:#b42335}
+.status-lock.warn{background:#fff5df;color:#9b6500}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{width:100%;padding-left:48px}
+.pw-eye{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:transparent;color:#0875ad;padding:7px;border-radius:9px;font-size:17px}
+.admin-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:14px}
+.admin-subpage{display:none}
+.admin-subpage.active{display:block}
+.recent-trigger{width:100%;text-align:right;padding:15px 17px;border-radius:18px;background:linear-gradient(120deg,#0874ad,#29b9ef);color:#fff;font-weight:900;font-size:15px;box-shadow:0 8px 20px #087fb533}
+#recentList{display:none}#recentList.open{display:block}
+.guide{font-size:12px;line-height:1.9;padding:9px 12px;border-radius:13px;background:linear-gradient(100deg,#e1f6ff,#fff);border:1px solid #a9ddf4;color:#075b87;margin:8px 0 12px}
+body.dark{--ink:#e9f9ff;--muted:#a9d4e8;--glass:rgba(10,35,55,.92);--line:rgba(92,197,239,.25);background:radial-gradient(circle at 15% 8%,#1a4a6b 0,transparent 35%),linear-gradient(135deg,#071c2e,#0c2c45 52%,#0b3a5a);color:var(--ink)}
+body.dark header,body.dark nav{background:#0a2b42f5;border-color:#1e5578}
+body.dark .glass,body.dark .tile,body.dark .support{background:linear-gradient(145deg,#123d5c,#0b2b45);border-color:#1e5578;color:#eaf8ff}
+body.dark .field input,body.dark .field select,body.dark .field textarea{background:#0a2b45;color:#eaf8ff;border-color:#1e5578}
+body.dark .btn.secondary{background:linear-gradient(145deg,#144262,#0b2e48);color:#8fdcff;border-color:#2a6a94}
+body.dark .guide{background:linear-gradient(100deg,#123d59,#0b2b40);color:#a8e6ff;border-color:#1e5578}
+
+/* Animated home banner carousel */
+.gp-slider{position:relative;margin:0 0 16px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#063b62,#0a8dbb);box-shadow:0 16px 34px rgba(7,75,112,.2);height:clamp(150px,42vw,220px);touch-action:pan-y}
+.gp-slide{position:absolute;inset:0;opacity:0;transform:translateX(9%) scale(.97);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.75,.25,1);pointer-events:none}
+.gp-slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+.gp-slide img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:linear-gradient(135deg,#e9faff,#c9edff);padding:5px}
+.gp-slide-fallback{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px;background:radial-gradient(circle at 80% 15%,#64d8ff66,transparent 32%),linear-gradient(130deg,#063b62,#087fb5 55%,#26b8ed)}
+.gp-slide-fallback strong{font-size:clamp(20px,5vw,29px);display:block;margin-bottom:8px}
+.gp-slider-dots{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:3}
+.gp-slider-dots button{width:7px;height:7px;padding:0;border-radius:9px;background:#ffffff88;transition:.25s}
+.gp-slider-dots button.active{width:22px;background:#fff}
+.gp-slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:32px;height:38px;border-radius:12px;background:#002e4055;color:white;font-size:20px;backdrop-filter:blur(8px)}
+.gp-slide-prev{right:8px}.gp-slide-next{left:8px}
+.tile-icon img{object-fit:contain}
+
+@media print{body *{visibility:hidden!important}.gp-receipt,.gp-receipt *{visibility:visible!important}.gp-receipt{position:absolute!important;inset:0!important;width:100%!important;border:0!important;box-shadow:none!important;background:white!important}.gp-receipt-actions{display:none!important}}
+
+/* Admin receipt preview: elevated 3D presentation */
+.admin-receipt-preview{display:block;width:100%;max-width:440px;margin:14px auto;padding:8px;border-radius:26px;background:linear-gradient(145deg,#ffffff,#dcebf4);box-shadow:12px 14px 28px rgba(13,62,91,.22),-7px -7px 18px rgba(255,255,255,.95),inset 1px 1px 2px #fff;transform:perspective(900px) rotateX(1deg);}
+.admin-receipt-preview .imgpreview{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:19px;background:#fff;box-shadow:0 8px 20px rgba(10,45,70,.2);border:1px solid rgba(120,184,216,.55);}
+
+
+/* Premium animated fintech visual system */
+:root{--g:#087fae;--g2:#27c5e8;--dark:#073b62;--mint:#eafaff;--ink:#103a52;--muted:#64869a;--glass:rgba(255,255,255,.76);--line:rgba(30,165,205,.24);--shadow:0 18px 48px rgba(7,105,150,.16)}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.98),transparent 31%),radial-gradient(ellipse at 92% 22%,rgba(95,216,255,.46),transparent 34%),radial-gradient(ellipse at 8% 78%,rgba(64,190,222,.18),transparent 34%),linear-gradient(145deg,#e9fbff 0%,#c9effb 42%,#f6fdff 76%,#d8f5ff 100%);background-attachment:fixed}
+body:after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:-1;background:radial-gradient(circle at 25% 30%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 72% 66%,#ffffffa8 0 2px,transparent 3px);background-size:110px 110px,145px 145px;animation:gpAmbientDrift 28s linear infinite}
+@keyframes gpAmbientDrift{to{transform:translate3d(45px,-35px,0) rotate(8deg)}}
+.app{isolation:isolate}
+header{background:rgba(244,252,255,.82);box-shadow:0 8px 30px rgba(13,112,150,.08)}
+.glass,.tile,.hero,.bankcard,.card3d,.recent-trigger,.support{animation:gpRiseIn .55s both}
+@keyframes gpRiseIn{from{opacity:.55;transform:translateY(13px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.tile{min-height:142px;padding:17px 15px;border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(217,246,255,.78));box-shadow:9px 12px 25px rgba(33,133,171,.13),-7px -7px 20px rgba(255,255,255,.92),inset 1px 1px 0 #fff;position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,#fff8 48%,transparent 67%);transform:translateX(-130%);animation:gpTileShine 7s ease-in-out infinite;pointer-events:none}
+@keyframes gpTileShine{0%,65%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.tile:active{transform:translateY(3px) scale(.975);box-shadow:inset 4px 5px 12px #8fc7df66}
+.tile-icon{width:66px;height:66px;border-radius:21px;font-size:34px;box-shadow:0 8px 18px rgba(0,119,174,.24),inset 0 1px 0 #ffffffa8;animation:gpIconFloat 4s ease-in-out infinite}
+@keyframes gpIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.tile-icon img{padding:5px;border-radius:18px}
+.tile b{font-size:14px}.tile small{font-size:11px}
+.gp-slider{height:clamp(178px,49vw,245px);border:2px solid rgba(255,255,255,.94);box-shadow:0 18px 38px rgba(5,99,145,.2),0 0 0 5px rgba(75,196,230,.08);background:linear-gradient(135deg,#dff8ff,#bcecff)}
+.gp-slide{transform:translateX(13%) scale(.985)}.gp-slide.active{transform:translateX(0) scale(1)}
+.gp-slide img{filter:drop-shadow(0 8px 14px rgba(5,74,106,.13))}
+nav{background:rgba(236,250,255,.88);box-shadow:0 -12px 35px rgba(9,104,146,.13);border-top:1px solid #fff9}
+nav button{font-size:11px;min-width:68px;padding:8px 10px}
+nav button span{font-size:31px;width:42px;height:38px;display:grid;place-items:center}
+nav button span img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 3px 5px #167ba533)}
+nav button.active{border-radius:18px;background:linear-gradient(145deg,#fff,#d9f4ff);box-shadow:0 8px 20px #6bbbd344,inset 0 1px 0 white}
+.page.active{animation:gpPageIn .32s ease both}@keyframes gpPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{transition:transform .2s,filter .2s;box-shadow:0 9px 20px rgba(8,127,181,.22)}.btn:active{transform:scale(.97);filter:brightness(.96)}
+
+
+/* Signature 3D identity and premium login */
+.loginbox{position:relative;overflow:hidden;padding:22px 18px 20px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(221,246,255,.82));box-shadow:14px 18px 42px rgba(5,91,135,.17),-8px -8px 24px #fff,inset 1px 1px 0 #fff}
+.login-hero3d{height:190px;position:relative;display:grid;place-items:center;margin:-8px -4px 14px;perspective:900px;overflow:hidden;border-radius:24px;background:radial-gradient(circle at 50% 48%,#ffffff 0,#d7f5ff 42%,#9ddff5 100%)}
+.login-hero3d.compact{height:150px}
+.login-floating-card{position:relative;z-index:2;width:78%;height:132px;border-radius:19px;padding:13px 16px;color:white;background:linear-gradient(125deg,#073b62,#087fb5 50%,#42c9ed);border:1px solid #ffffffa8;box-shadow:0 20px 30px #075b8870,inset 0 1px 1px #fff9;transform:rotateX(12deg) rotateY(-13deg);animation:loginCardFloat 5s ease-in-out infinite}
+.login-hero3d.compact .login-floating-card{height:112px}
+@keyframes loginCardFloat{0%,100%{transform:translateY(0) rotateX(12deg) rotateY(-13deg)}50%{transform:translateY(-9px) rotateX(7deg) rotateY(-7deg)}}
+.lfc-top,.lfc-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1px}.lfc-top span{font-size:10px;opacity:.8}.lfc-chip{width:29px;height:22px;margin:10px 0 8px;border-radius:6px;background:linear-gradient(135deg,#fff0a9,#bd9345);box-shadow:inset 0 0 0 1px #775a2b55}.lfc-number{font-size:11px;letter-spacing:2px;direction:ltr;text-align:left}.lfc-foot{margin-top:8px;font-size:8px;opacity:.9}.lfc-foot b{font-size:17px}
+.login-orbit{position:absolute;border:1px solid #159fc866;border-radius:50%;width:250px;height:110px;transform:rotate(-22deg);animation:orbitSpin 13s linear infinite}.orbit-b{width:205px;height:145px;transform:rotate(48deg);border-color:#7bd7f4}.loginlogo{position:absolute;bottom:5px;right:12%;z-index:3;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:white;font-size:24px;font-weight:1000;background:linear-gradient(145deg,#54d8f4,#075e91);border:2px solid #fff;box-shadow:0 9px 22px #075b8866}
+@keyframes orbitSpin{to{rotate:360deg}}
+.theme-palette{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.theme-swatch{width:38px;height:38px;border-radius:13px;border:3px solid white;box-shadow:0 4px 12px #075b8833;position:relative}.theme-swatch[aria-pressed=true]{outline:3px solid #087fb5;transform:translateY(-2px)}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="brandmark">G</div>
+    <div>GURZIVAN PAY<small>SMART • SECURE • SIMPLE</small></div>
+  </div>
+  <div class="head-actions">
+    <button class="iconbtn" id="gpThemeButton" onclick="toggleTheme()">☾</button>
+    <button class="iconbtn" onclick="openCalc()">⌗</button>
+    <button class="iconbtn hide" id="gpMenuButton" onclick="openMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+<section id="loginPage" class="page active">
+  <div class="loginwrap"><div class="glass loginbox">
+    <div class="login-hero3d"><div class="login-orbit orbit-a"></div><div class="login-orbit orbit-b"></div><div class="login-floating-card"><div class="lfc-top"><b>GURZIVAN</b><span>PAY</span></div><div class="lfc-chip"></div><div class="lfc-number">••••  ••••  ••••  2048</div><div class="lfc-foot"><span>SMART WALLET</span><b>G</b></div></div><div class="loginlogo">G</div></div><h2 style="margin:0">ورود به GURZIVAN PAY</h2>
+    <p class="muted">ایمیل و رمز عبور حساب خود را وارد کنید.</p>
+    <div class="field"><label>ایمیل</label><input id="loginEmail" type="email" placeholder="name@example.com"></div>
+    <div class="field"><label>رمز عبور</label><div class="pw-wrap"><input id="loginPass" type="password" placeholder="رمز عبور"><button class="pw-eye" type="button" onclick="togglePw('loginPass')">👁</button></div></div>
+    <div class="theme-choice"><small class="muted">رنگ برنامه</small><div class="theme-palette"><button class="theme-swatch" style="background:linear-gradient(135deg,#087fb5,#42c9ed)" aria-label="آبی اقیانوسی" onclick="gpSetPalette('ocean')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#159c82,#a4ead7)" aria-label="سبز زمردی" onclick="gpSetPalette('emerald')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#8056ca,#d8c5ff)" aria-label="بنفش لوکس" onclick="gpSetPalette('violet')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#e78a42,#ffe0ae)" aria-label="طلایی روشن" onclick="gpSetPalette('gold')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#d94e83,#ffd2e2)" aria-label="صورتی یاقوتی" onclick="gpSetPalette('ruby')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#334b6c,#aebfd8)" aria-label="سرمه‌ای" onclick="gpSetPalette('navy')"></button></div></div><button class="btn wide" onclick="loginExistingUser()">ورود</button>
+    <button class="btn secondary wide" style="margin-top:9px" onclick="showPage('registerPage')">ساخت حساب جدید</button>
+    <button class="btn secondary wide" style="margin-top:9px" onclick="showPage('aboutPage')">ℹ️ درباره برنامه</button>
+  </div></div>
+</section>
+<section id="registerPage" class="page">
+  <div class="loginwrap"><div class="glass loginbox">
+    <div class="login-hero3d compact"><div class="login-floating-card"><div class="lfc-top"><b>GURZIVAN</b><span>PAY</span></div><div class="lfc-chip"></div><div class="lfc-number">SMART • SECURE • SIMPLE</div><div class="lfc-foot"><span>WELCOME</span><b>G</b></div></div><div class="loginlogo">G</div></div><h2 style="margin:0">ثبت‌نام</h2>
+    <div class="field"><label>نام کامل</label><input id="regName" placeholder="نام شما"></div>
+    <div class="field"><label>عکس پروفایل (اختیاری)</label><input id="regAvatar" type="file" accept="image/*" onchange="previewRegAvatar(this)"><img id="regAvatarPreview" class="imgpreview hide"></div>
+    <div class="field"><label>ایمیل</label><input id="regEmail" type="email" placeholder="name@example.com"></div>
+    <div class="field"><label>رمز عبور</label><div class="pw-wrap"><input id="regPass" type="password" placeholder="حداقل ۶ حرف"><button class="pw-eye" type="button" onclick="togglePw('regPass')">👁</button></div></div>
+    <button class="btn wide" onclick="registerUser()">ثبت‌نام</button>
+    <button class="btn secondary wide" style="margin-top:9px" onclick="showPage('loginPage')">قبلاً حساب دارم</button>
+  </div></div>
+</section>
+
+<section id="homePage" class="page">
+  <div class="gp-slider" id="gpHomeSlider" aria-label="تصاویر تبلیغاتی">
+    <div class="gp-slide active"><div class="gp-slide-fallback"><div><strong>GURZIVAN PAY</strong><span>پرداخت هوشمند، سریع و مطمئن</span></div></div></div>
+    <button class="gp-slide-arrow gp-slide-prev" type="button" onclick="gpSliderMove(-1)" aria-label="تصویر قبلی">‹</button>
+    <button class="gp-slide-arrow gp-slide-next" type="button" onclick="gpSliderMove(1)" aria-label="تصویر بعدی">›</button>
+    <div class="gp-slider-dots" id="gpSliderDots"></div>
+  </div>
+  <div class="hero glass">
+    <div class="row between">
+      <div><h2 style="font-size:22px">خوش آمدید، <span id="welcomeName">کاربر</span> 👋</h2><p>به دروازه هوشمند GURZIVAN PAY خوش آمدید</p></div>
+      <span class="secure-pill"><span>●</span> امن</span>
+    </div>
+  </div>
+  <div class="section-title">کارت شخصی من <small>برای دیدن پشت کارت لمس کنید</small></div>
+  <div id="myCardHome"></div>
+  <div class="section-title">خدمات اصلی <small>انتخاب کنید</small></div>
+  <div class="guide">✦ خدمت موردنظر را انتخاب کنید؛ شبکه و بسته دلخواه را در صفحه بعد مشخص نمایید.</div>
+  <div class="grid">
+    <button class="tile" onclick="openService('uc')"><span class="tile-icon" id="tileIcon_uc">🎮</span><b>خرید UC پابجی</b><small>بسته‌ها و سفارش</small></button>
+    <button class="tile" onclick="openService('imo')"><span class="tile-icon" id="tileIcon_imo">💎</span><b>الماس ایمو</b><small>بسته‌های آماده</small></button>
+    <button class="tile" onclick="openService('creditAfghan')"><span class="tile-icon" id="tileIcon_creditAfghan">🇦🇫</span><b>کریدیت افغانستان</b><small>۵ شبکه</small></button>
+    <button class="tile" onclick="openService('creditIran')"><span class="tile-icon" id="tileIcon_creditIran">🇮🇷</span><b>کریدیت ایران</b><small>۳ شبکه</small></button>
+    <button class="tile" onclick="openService('netAfghan')"><span class="tile-icon" id="tileIcon_netAfghan">📶</span><b>بسته‌های افغانستان</b><small>۵ شبکه</small></button>
+    <button class="tile" onclick="openService('netIran')"><span class="tile-icon" id="tileIcon_netIran">🇮🇷</span><b>انترنت ایران</b><small>۳ شبکه</small></button>
+    <button class="tile" onclick="openService('crypto')"><span class="tile-icon" id="tileIcon_crypto">₿</span><b>ارز دیجیتال</b><small>خرید / فروش</small></button>
+    <button class="tile" onclick="openService('transfer')"><span class="tile-icon" id="tileIcon_transfer">🌍</span><b>حواله پول</b><small>ارسال و دریافت</small></button>
+    <button class="tile" onclick="openWallet()"><span class="tile-icon" id="tileIcon_wallet">💳</span><b>کیف پول من</b><small>موجودی و تراکنش</small></button>
+    <button class="tile" onclick="openCards()"><span class="tile-icon" id="tileIcon_cards">🏦</span><b>کارت‌های بانکی</b><small>کارت‌های ادمین</small></button>
+    <button class="tile" onclick="openSupport()"><span class="tile-icon" id="tileIcon_support">🎧</span><b>پشتیبانی</b><small>واتساپ و تلگرام</small></button>
+    <button class="tile" onclick="openCalc()"><span class="tile-icon" id="tileIcon_calc">🧮</span><b>ماشین حساب</b><small>محاسبه سریع</small></button>
+  </div>
+  <button class="recent-trigger" onclick="toggleRecent()">◷ آخرین فعالیت‌ها <small id="recentCount"></small> ⌄</button>
+  <div class="glass" id="recentList"><p class="muted">هنوز تراکنشی ثبت نشده است.</p></div>
+</section>
+
+<section id="profilePage" class="page">
+  <div class="section-title">پروفایل من</div>
+  <div class="glass" style="text-align:center">
+    <div class="avatar" id="profileAvatar" style="width:86px;height:86px;font-size:30px;margin:6px auto 12px"></div>
+    <input type="file" id="avatarInput" accept="image/*" class="hide" onchange="uploadAvatar(this)">
+    <button class="btn small secondary" onclick="document.getElementById('avatarInput').click()">🖼 تغییر عکس پروفایل</button>
+    <h2 style="margin:12px 0 0" id="profileName">کاربر</h2>
+    <p class="muted" id="profileEmail">—</p>
+    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn small" onclick="editProfile()">✏️ ویرایش نام</button></div>
+    <hr>
+    <div class="listitem"><b>شماره کارت شخصی:</b> <span style="font-family:monospace" id="profileCard">—</span></div>
+    <div class="listitem"><b>شماره تماس:</b> <span id="profilePhone">—</span></div>
+    <div class="listitem"><b>موجودی:</b> <b id="profileBalance">۰ افغانی</b></div>
+    <div class="listitem"><b>تعداد سفارش‌ها:</b> <span id="profileOrders">۰</span></div>
+    <div class="listitem"><b>تعداد فیش‌ها:</b> <span id="profileReceipts">۰</span></div>
+  </div>
+  <div class="glass">
+    <h3 style="margin-top:0">تغییر رمز اپلیکیشن</h3>
+    <p class="muted">رمز جدید پشت کارت شخصی شما نمایش داده می‌شود.</p>
+    <div class="field"><label>رمز فعلی</label><input id="profCurPass" type="password"></div>
+    <div class="field"><label>رمز جدید</label><input id="profNewPass" type="password" minlength="6"></div>
+    <button class="btn wide" onclick="changeMyPassword()">تغییر رمز</button>
+  </div>
+</section>
+
+<section id="walletPage" class="page">
+  <div class="section-title">کیف پول من</div><div class="guide">✦ تمام افزایش‌ها، برداشت‌ها و خریدهای شما در تاریخچه ثبت می‌شود.</div>
+  <div class="hero glass">
+    <div class="balance-label">موجودی قابل استفاده</div>
+    <div class="balance-value" id="walletBalance">۰ افغانی</div>
+    <div class="balance-sub"><span id="walletAlt">۰ تومان</span><button class="pill" onclick="toggleCurrency()">⇄ تبدیل نمایش</button></div>
+  </div>
+  <div id="myCardWallet"></div>
+  <div class="glass"><h3 style="margin-top:0">تاریخچه تراکنش‌ها</h3><div id="walletHistory" class="muted">موردی ثبت نشده است.</div></div>
+</section>
+
+<section id="cardsPage" class="page">
+  <div class="section-title">کارت‌های بانکی ادمین</div>
+  <p class="muted">این کارت‌ها برای واریز وجه توسط شما استفاده می‌شود. پس از واریز، فیش را از بخش پایین ارسال کنید.</p>
+  <div id="userCards"></div>
+  <div class="glass">
+    <h3 style="margin-top:0">ارسال فیش بانکی</h3>
+    <div class="field"><label>مبلغ به تومان</label><input id="rcAmount" type="number" min="1" oninput="updateReceiptConversion()" placeholder="مبلغ را به تومان وارد کنید"><small id="rcAfnPreview" class="muted">معادل افغانی: —</small></div>
+    <div class="field"><label>کد پیگیری</label><input id="rcTracking" type="text" inputmode="numeric" maxlength="8" placeholder="۸ رقم عددی" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)"></div>
+    <div class="field"><label>توضیح (اختیاری)</label><input id="rcNote"></div>
+    <div class="field"><label>تصویر رسید</label>
+      <input type="file" id="rcImage" accept="image/*" class="hide" onchange="previewReceiptImage()">
+      <input type="file" id="rcImageCam" accept="image/*" capture="environment" class="hide" onchange="previewReceiptImage()">
+      <div class="row"><button class="btn small secondary" onclick="document.getElementById('rcImage').click()">🖼 گالری</button><button class="btn small secondary" onclick="document.getElementById('rcImageCam').click()">📷 دوربین</button></div>
+      <img id="rcPreview" class="imgpreview hide">
+    </div>
+    <button class="btn wide" onclick="submitReceipt()">ارسال فیش به مدیریت</button>
+  </div>
+  <div class="section-title">فیش‌های ارسالی من <small id="rcCount"></small></div>
+  <div class="glass" id="userReceiptsInline"><p class="muted">موردی ثبت نشده است.</p></div>
+</section>
+
+<section id="receiptsPage" class="page">
+  <div class="section-title">فیش‌های ارسالی من</div>
+  <div id="userReceipts" class="glass muted">موردی ثبت نشده است.</div>
+</section>
+
+<section id="supportPage" class="page">
+  <div class="section-title">پشتیبانی مستقیم</div>
+  <div class="guide">✦ شماره واتساپ و آیدی تلگرام را با یک لمس کپی کنید.</div><div id="supportList"></div>
+</section>
+
+<section id="aboutPage" class="page">
+  <div class="row between" style="margin-bottom:10px">
+    <button class="btn small secondary" onclick="showPage('loginPage')">← بازگشت</button>
+  </div>
+  <div class="glass" style="padding:28px 20px;text-align:center;background:linear-gradient(135deg,#073b62,#087fb5 55%,#26b8ed);color:#fff;border-radius:26px;box-shadow:0 22px 48px rgba(7,59,98,.4)">
+    <div style="font-size:58px;margin-bottom:12px">💳</div>
+    <h2 style="margin:0 0 10px;font-size:24px;letter-spacing:1px">GURZIVAN PAY</h2>
+    <p style="opacity:.92;font-size:14px">دروازه هوشمند پرداخت و خدمات دیجیتال</p>
+    <div style="height:1px;background:rgba(255,255,255,.25);margin:18px 0"></div>
+    <p style="line-height:2.1;font-size:13px">خرید بسته‌های دیجیتال، کریدیت، اینترنت، حواله پول و خدمات مالی با مدیریت آنلاین، کیف پول یکپارچه و امنیت بالا در یک اپلیکیشن.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+      <span style="padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.15);font-size:12px">🔐 امنیت بالا</span>
+      <span style="padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.15);font-size:12px">⚡ سرعت بالا</span>
+      <span style="padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.15);font-size:12px">📱 طراحی مدرن</span>
+    </div>
+    <span style="display:inline-block;padding:8px 16px;border-radius:20px;background:rgba(255,255,255,.13);margin-top:16px;font-size:11px">SMART • SECURE • SIMPLE</span>
+  </div>
+</section>
+
+<section id="adminPage" class="page">
+  <div class="row between"><div class="section-title" style="margin-top:0">پنل مدیریت</div><button class="btn small secondary" onclick="logoutAdmin()">خروج مدیر</button></div>
+  <div id="adminHome" class="admin-subpage active">
+    <div class="admin-cards">
+      <button class="tile" onclick="adminGo('users')"><span class="tile-icon">👥</span><b>کاربران</b><small>مشاهده و حذف</small></button>
+      <button class="tile" onclick="adminGo('money')"><span class="tile-icon">💸</span><b>موجودی</b><small>شارژ / کسر</small></button>
+      <button class="tile" onclick="adminGo('orders')"><span class="tile-icon">🧾</span><b>سفارش‌ها</b><small>تأیید / رد</small></button>
+      <button class="tile" onclick="adminGo('requests')"><span class="tile-icon">🌍</span><b>درخواست‌ها و کریدیت</b><small>کریدیت، حواله و ارز</small></button>
+      <button class="tile" onclick="adminGo('receipts')"><span class="tile-icon">🧾</span><b>فیش‌های بانکی</b><small>تأیید / رد</small></button>
+      <button class="tile" onclick="adminGo('prices')"><span class="tile-icon">🏷️</span><b>قیمت خدمات</b><small>بسته‌ها و قیمت</small></button>
+      <button class="tile" onclick="adminGo('networks')"><span class="tile-icon">📡</span><b>شبکه‌ها و لوگو</b><small>آیکن‌ها</small></button>
+      <button class="tile" onclick="adminGo('cards')"><span class="tile-icon">💳</span><b>کارت‌های بانکی</b><small>افزودن و حذف</small></button>
+      <button class="tile" onclick="adminGo('support')"><span class="tile-icon">🎧</span><b>پشتیبان‌ها</b><small>واتساپ و تلگرام</small></button>
+      <button class="tile" onclick="adminGo('settings')"><span class="tile-icon">⚙️</span><b>تنظیمات</b><small>نرخ تبدیل</small></button>
+    </div>
+  </div>
+  <div id="adminSub_users" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminUsersBox" class="glass"><p class="muted">در حال بارگذاری…</p></div></div>
+  <div id="adminSub_money" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminMoneyBox" class="glass"></div></div>
+  <div id="adminSub_orders" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminOrdersBox" class="glass"></div></div>
+  <div id="adminSub_requests" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminRequestsBox" class="glass"></div></div>
+  <div id="adminSub_receipts" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminReceiptsBox" class="glass"></div></div>
+  <div id="adminSub_prices" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminPricesBox" class="glass"></div></div>
+  <div id="adminSub_networks" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminNetworksBox" class="glass"></div></div>
+  <div id="adminSub_cards" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminCardsBox" class="glass"></div></div>
+  <div id="adminSub_support" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminSupportBox" class="glass"></div></div>
+  <div id="adminSub_settings" class="admin-subpage"><button class="btn small secondary" onclick="adminBack()">← بازگشت</button><div id="adminSettingsBox" class="glass"></div></div>
+</section>
+</main>
+
+<nav id="bottomNav" class="hide">
+  <button class="active" data-nav-key="home" onclick="showPage('homePage',this)"><span id="navIcon_home">⌂</span>خانه</button>
+  <button data-nav-key="wallet" onclick="showPage('walletPage',this)"><span id="navIcon_wallet">▣</span>کیف پول</button>
+  <button data-nav-key="cards" onclick="showPage('cardsPage',this)"><span id="navIcon_cards">▤</span>کارت‌ها</button>
+  <button data-nav-key="support" onclick="showPage('supportPage',this)"><span id="navIcon_support">♧</span>پشتیبانی</button>
+</nav>
+</div>
+
+<div class="menu-overlay" id="menuOverlay">
+  <button class="menu-close" onclick="closeMenu()">×</button>
+  <div class="menu-avatar" id="menuAvatar">U</div>
+  <div class="menu-name" id="menuName">کاربر</div>
+  <div class="menu-email" id="menuEmail">—</div>
+  <div class="menu-list">
+    <button class="menu-item" onclick="menuGo('profilePage')"><span class="mi">👤</span><span>پروفایل من</span></button>
+    <button class="menu-item" onclick="menuGo('walletPage')"><span class="mi">💳</span><span>کیف پول من</span></button>
+    <button class="menu-item" onclick="menuGo('cardsPage')"><span class="mi">🏦</span><span>کارت‌های بانکی</span></button>
+    <button class="menu-item" onclick="menuGo('receiptsPage')"><span class="mi">🧾</span><span>فیش‌های ارسالی من</span></button>
+    <button class="menu-item" onclick="menuGo('supportPage')"><span class="mi">🎧</span><span>پشتیبانی</span></button>
+    <button class="menu-item" onclick="menuAdmin()"><span class="mi">⚙️</span><span>ورود / پنل مدیریت</span></button>
+    <button class="menu-item" onclick="menuGo('aboutPage')"><span class="mi">ℹ️</span><span>درباره برنامه</span></button>
+    <button class="menu-item logout" onclick="menuLogout()"><span class="mi">↪</span><span>خروج از حساب</span></button>
+  </div>
+</div>
+
+<div class="dialog-overlay" id="dialogOverlay">
+  <div class="dialog">
+    <div class="dialog-icon" id="dialogIcon">؟</div>
+    <h3 class="dialog-title" id="dialogTitle">تأیید</h3>
+    <p class="dialog-text" id="dialogText"></p>
+    <div class="dialog-actions">
+      <button class="btn secondary" id="dialogCancel" onclick="closeDialog(false)">انصراف</button>
+      <button class="btn" id="dialogOk" onclick="closeDialog(true)">تأیید</button>
+    </div>
+  </div>
+</div>
+
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modalhead"><span id="modalTitle">جزئیات</span><button class="x" onclick="closeModal()">×</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUPABASE_URL='https://ezxaqhxvnaisibcpxzgu.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_rwXffQnSXp2cHZ-NJ3apFg_7aN8cwUj';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+let current=null,admin=false,currency='AFN';
+let gpProfile=null,gpWallet=0,gpRate=10000,gpProducts=[],gpLedger=[],gpOrders=[],gpRequests=[],gpUsers=[],gpCards=[],gpSupports=[],gpReceipts=[],gpMyCard=null,gpNetworks=[];
+let recentLimit=3,sessionPass='',pendingRegAvatar=null,toastTimer=null;
+
+function toast(t){let x=$('toast');if(!x)return;x.textContent=t;x.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.classList.remove('show'),3000);}
+function togglePw(id){const el=$(id);if(!el)return;el.type=el.type==='password'?'text':'password';}
+function openModal(title,body){if($('modalTitle'))$('modalTitle').textContent=title;if($('modalBody'))$('modalBody').innerHTML=body;$('modalback')?.classList.add('show');}
+function closeModal(){$('modalback')?.classList.remove('show');}
+const gpMoney=(afn,unit='AFN')=>unit==='IRR'?fa(Number(afn||0)*gpRate)+' تومان':fa(afn)+' افغانی';
+const gpMoneyBoth=(afn)=>`${fa(Number(afn||0))} افغانی · ${fa(Number(afn||0)*gpRate)} تومان`;
+function gpUpdateMoneyPreview(inputId,previewId,unit='AFN'){const v=Number($(inputId)?.value||0),el=$(previewId);if(!el)return;if(!Number.isFinite(v)||v<=0){el.textContent='معادل: —';return;}let afn=unit==='IRR'?v/gpRate:unit==='TRY'?v*1200:v;el.textContent=unit==='IRR'?`معادل: ${fa(afn)} افغانی · ${fa(v)} تومان`:`معادل: ${fa(afn)} افغانی · ${fa(afn*gpRate)} تومان`; }
+
+let dialogResolve=null;
+function showDialog(title,text,icon='؟',okText='تأیید',cancelText='انصراف',danger=false){
+  return new Promise(resolve=>{
+    dialogResolve=resolve;
+    $('dialogTitle').textContent=title;$('dialogText').textContent=text;$('dialogIcon').textContent=icon;
+    $('dialogIcon').className='dialog-icon'+(danger?' danger':'');
+    $('dialogOk').textContent=okText;$('dialogCancel').textContent=cancelText;
+    $('dialogOk').className='btn'+(danger?' danger':'');
+    $('dialogOverlay').classList.add('show');
+  });
+}
+function closeDialog(ok){$('dialogOverlay').classList.remove('show');if(dialogResolve){dialogResolve(ok);dialogResolve=null;}}
+
+function openMenu(){if(!current?.id)return;$('menuOverlay').classList.add('show');updateMenuUser();}
+function closeMenu(){$('menuOverlay').classList.remove('show');}
+function updateMenuUser(){
+  const nm=current?.name||'کاربر',em=current?.email||'—',av=gpProfile?.avatar_url;
+  if($('menuName'))$('menuName').textContent=nm;
+  if($('menuEmail'))$('menuEmail').textContent=em;
+  if($('menuAvatar'))$('menuAvatar').innerHTML=av?`<img src="${esc(av)}">`:esc((nm||'U').slice(0,1).toUpperCase());
+}
+function menuGo(id){closeMenu();showPage(id);}
+function menuAdmin(){closeMenu();if(admin){showPage('adminPage');}else{openAdminLogin();}}
+async function menuLogout(){closeMenu();await logoutAll();}
+
+async function logoutAll(){
+  try{await sb.auth.signOut();}catch(e){}
+  admin=false;current=null;gpWallet=0;sessionPass='';
+  $('bottomNav')?.classList.add('hide');$('gpMenuButton')?.classList.add('hide');
+  showPage('loginPage');toast('از حساب خارج شدید');
+}
+function refreshMenu(){
+  const mb=$('gpMenuButton');
+  if(mb)mb.classList.toggle('hide',!current?.id);
+  updateMenuUser();
+}
+
+let navStack=['loginPage'],navLock=false;
+function showPage(id,btn,opts){
+  opts=opts||{};
+  if(!current?.id&&!['loginPage','registerPage','aboutPage'].includes(id)){toast('ابتدا وارد حساب شوید');return;}
+  if(!$(id))return;
+  const prev=navStack[navStack.length-1];
+  if(prev!==id&&!opts.fromPop){navStack.push(id);try{history.pushState({page:id},'','#'+id);}catch(e){}}
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else{
+    if(id==='walletPage')document.querySelectorAll('nav button')[1]?.classList.add('active');
+    if(id==='cardsPage')document.querySelectorAll('nav button')[2]?.classList.add('active');
+    if(id==='supportPage')document.querySelectorAll('nav button')[3]?.classList.add('active');
+    if(id==='homePage')document.querySelectorAll('nav button')[0]?.classList.add('active');
+  }
+  if(id==='cardsPage'){renderCards();renderUserReceipts();}
+  if(id==='receiptsPage')renderUserReceipts();
+  if(id==='supportPage')renderSupport();
+  if(id==='walletPage'){renderWallet();renderMyCard('myCardWallet');}
+  if(id==='homePage'){renderHome();renderMyCard('myCardHome');}
+  if(id==='profilePage')renderProfile();
+  if(id==='adminPage'&&admin)adminBack();
+  window.scrollTo(0,0);
+}
+window.addEventListener('popstate',()=>{
+  if(navLock)return;
+  const modal=$('modalback');
+  if(modal?.classList.contains('show')){closeModal();try{history.pushState({page:navStack[navStack.length-1]},'','#'+navStack[navStack.length-1]);}catch(e){}return;}
+  navStack.pop();const page=navStack[navStack.length-1]||'loginPage';
+  navLock=true;showPage(page,null,{fromPop:true});navLock=false;
+});
+function openWallet(){showPage('walletPage');}
+function openCards(){showPage('cardsPage');}
+function openSupport(){showPage('supportPage');}
+function openProfile(){showPage('profilePage');}
+function previewRegAvatar(input){const f=input.files?.[0];if(!f)return;const img=$('regAvatarPreview');img.src=URL.createObjectURL(f);img.classList.remove('hide');}
+async function gpUploadAvatarFile(f){
+  if(!current?.id||!f)return;
+  if(!f.type.startsWith('image/'))throw new Error('فایل باید تصویر باشد');
+  if(f.size>5*1024*1024)throw new Error('حجم عکس بیشتر از ۵ مگابایت است');
+  const ext=(f.name.split('.').pop()||'jpg').toLowerCase(),path=`avatars/${current.id}.${ext}`;
+  const {error:upErr}=await sb.storage.from('gp_receipts').upload(path,f,{cacheControl:'3600',upsert:true});
+  if(upErr)throw upErr;
+  const {data:pub}=sb.storage.from('gp_receipts').getPublicUrl(path),url=pub.publicUrl;
+  const {error}=await sb.from('gp_profiles').update({avatar_url:url}).eq('user_id',current.id);
+  if(error)throw error;
+  gpProfile.avatar_url=url;refreshMenu();renderProfile();renderMyCard('myCardHome');
+}
+
+async function registerUser(){
+  const name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),password=$('regPass').value;
+  const avatarFile=$('regAvatar')?.files?.[0]||null;
+  if(!name||!email||password.length<6)return toast('نام، ایمیل و رمز حداقل ۶ حرفی لازم است');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast('ایمیل معتبر وارد کنید');
+  try{
+    pendingRegAvatar=avatarFile;
+    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
+    if(error)throw error;
+    if(!data.session){toast('ثبت‌نام انجام شد؛ ایمیل را تأیید کنید.');showPage('loginPage');return;}
+    current={id:data.user.id,name,email};sessionPass=password;
+    await gpEnsureCard();await gpRefresh();
+    await sb.from('gp_profiles').update({app_password:password}).eq('user_id',current.id);
+    gpProfile.app_password=password;if(gpMyCard)gpMyCard.app_password=password;
+    if(pendingRegAvatar){await gpUploadAvatarFile(pendingRegAvatar);pendingRegAvatar=null;}
+    $('bottomNav')?.classList.remove('hide');refreshMenu();showPage('homePage',document.querySelector('nav button'));
+    toast('ثبت‌نام موفق بود');
+  }catch(e){toast('ثبت‌نام ناموفق: '+(e.message||'خطای نامشخص'));}
+}
+async function loginExistingUser(){
+  const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPass').value;
+  if(!email||!password)return toast('ایمیل و رمز عبور را وارد کنید');
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    current={id:data.user.id,name:data.user.user_metadata?.full_name||'کاربر',email:data.user.email};
+    sessionPass=password;
+    await gpEnsureCard();
+    await sb.from('gp_profiles').update({app_password:password}).eq('user_id',current.id);
+    await gpRefresh();
+    gpProfile.app_password=password;if(gpMyCard)gpMyCard.app_password=password;
+    if(pendingRegAvatar){try{await gpUploadAvatarFile(pendingRegAvatar);pendingRegAvatar=null;}catch(e){}}
+    if(gpProfile?.is_admin)admin=true;
+    $('bottomNav')?.classList.remove('hide');refreshMenu();showPage('homePage',document.querySelector('nav button'));
+    toast('ورود موفق بود');
+  }catch(e){
+    let msg='ورود ناموفق: '+(e.message||'خطای نامشخص');
+    if(/Invalid login credentials/i.test(e.message||''))msg='ایمیل یا رمز عبور اشتباه است';
+    if(/Email not confirmed/i.test(e.message||''))msg='ابتدا ایمیل خود را تأیید کنید';
+    toast(msg);
+  }
+}
+async function restoreAuthSession(){
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session)return;
+    current={id:session.user.id,name:session.user.user_metadata?.full_name||'کاربر',email:session.user.email};
+    await gpEnsureCard();await gpRefresh();
+    if(gpProfile?.is_admin)admin=true;
+    $('bottomNav')?.classList.remove('hide');refreshMenu();showPage('homePage',document.querySelector('nav button'));
+  }catch(e){console.error(e);}
+}
+window.addEventListener('load',()=>{try{history.replaceState({page:'loginPage'},'','#loginPage');}catch(e){}restoreAuthSession();});
+
+async function gpEnsureCard(){
+  try{const {data,error}=await sb.rpc('gp_ensure_user_card');if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(row)gpMyCard={card_number:row.card_number,app_password:row.app_password};return gpMyCard;}
+  catch(e){console.warn('ensure card:',e);return null;}
+}
+
+const gpGroups=[
+  ['uc','خرید UC پابجی','شناسه بازیکن / Player ID'],
+  ['imo','الماس ایمو','شماره یا شناسه ایمو'],
+  ['creditAfghan','کریدیت افغانستان','شماره موبایل افغانستان'],
+  ['creditIran','کریدیت ایران','شماره موبایل ایران'],
+  ['netAfghan','بسته‌های افغانستان','شماره موبایل افغانستان'],
+  ['netIran','انترنت ایران','شماره موبایل ایران'],
+  ['crypto','ارز دیجیتال','آدرس کیف پول / شناسه']
+];
+const gpGroupName=k=>(gpGroups.find(x=>x[0]===k)||[k,k,'شناسه'])[1];
+// Credit top-ups are user-entered amounts, not fixed-price products.
+const gpPriceGroups=gpGroups.filter(([k])=>k!=='creditAfghan');
+
+const gpAfghanNetworks=[
+  {name:'روشن',key:'roshan',color:'#c8102e'},
+  {name:'اتصالات',key:'etisalat',color:'#7ab800'},
+  {name:'افغان بیسم',key:'afghanwireless',color:'#1e88e5'},
+  {name:'اتوما',key:'atoma',color:'#0d47a1'},
+  {name:'سلام',key:'salaam',color:'#00838f'}
+];
+const gpIranNetworks=[
+  {name:'همراه اول',key:'mci',color:'#00a2e8'},
+  {name:'ایرانسل',key:'irancell',color:'#ffcc00'},
+  {name:'رایتل',key:'rightel',color:'#8e44ad'},
+  ];
+const gpNetworkFor=cat=>cat==='creditAfghan'||cat==='netAfghan'?gpAfghanNetworks:(cat==='creditIran'||cat==='netIran'?gpIranNetworks:null);
+
+function gpNetworkLogo(category,netName){
+  const key=String(netName||'').trim();
+  // Uploaded network logo is the single source of truth; avoid stale product-level logos.
+  const row=gpNetworks.find(n=>String(n.name||'').trim()===key);
+  const url=row?.logo_url;
+  if(url)return `<img src="${esc(url)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(netName.slice(0,1))}'">`;
+  const p=gpProducts.find(x=>x.category===category&&String(x.network||'').trim()===key&&x.logo_url);
+  if(p?.logo_url)return `<img src="${esc(p.logo_url)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(netName.slice(0,1))}'">`;
+  return esc(netName.slice(0,1));
+}
+
+async function gpLoadNetworks(){
+  try{
+    const {data}=await sb.from('gp_settings').select('network_logos').eq('id',true).single();
+    if(data?.network_logos){
+      const obj=typeof data.network_logos==='string'?JSON.parse(data.network_logos):data.network_logos;
+      return Object.entries(obj||{}).map(([name,logo_url])=>({name,logo_url}));
+    }
+  }catch(e){}
+  return [];
+}
+async function gpSaveNetworks(arr){
+  const obj={};arr.forEach(x=>obj[x.name]=x.logo_url);
+  const {data,error}=await sb.from('gp_settings').update({network_logos:obj}).eq('id',true).select('id').single();
+  if(error)throw error;if(!data)throw new Error('تنظیمات شبکه ذخیره نشد');
+}
+
+async function gpRefresh(){
+  if(!current?.id)throw new Error('ابتدا وارد حساب شوید');
+  const uid=current.id;
+  const [pr,w,st,prod,led,ord,req,card,sup,rec]=await Promise.all([
+    sb.from('gp_profiles').select('user_id,full_name,phone,is_admin,card_number,app_password,avatar_url').eq('user_id',uid).single(),
+    sb.from('gp_wallets').select('balance_afn').eq('user_id',uid).single(),
+    sb.from('gp_settings').select('toman_per_afn').eq('id',true).single(),
+    sb.from('gp_products').select('*').order('category').order('sort_order'),
+    sb.from('gp_ledger').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(120),
+    sb.from('gp_orders').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(120),
+    sb.from('gp_requests').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(120),
+    sb.from('gp_cards').select('*').eq('active',true).order('created_at'),
+    sb.from('gp_supports').select('*').eq('active',true).order('sort_order'),
+    sb.from('gp_receipts').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(80)
+  ]);
+  gpProfile=pr.data||{};gpWallet=Number(w.data?.balance_afn||0);gpRate=Number(st.data?.toman_per_afn||10000);
+  if(prod.error)throw prod.error;gpProducts=prod.data||[];gpLedger=led.data||[];gpOrders=ord.data||[];gpRequests=req.data||[];
+  gpCards=card.data||[];gpSupports=sup.data||[];gpReceipts=rec.data||[];
+  gpNetworks=await gpLoadNetworks();
+  if(sessionPass)gpProfile.app_password=sessionPass;
+  if(gpProfile.app_password){if(!gpMyCard)gpMyCard={};gpMyCard.app_password=gpProfile.app_password;}
+  current.name=gpProfile?.full_name||current.name||'کاربر';current.phone=gpProfile?.phone||current.phone||'';current.balance=gpWallet;
+  if(gpProfile?.is_admin)admin=true;
+  renderHome();renderWallet();renderProfile();refreshMenu();renderHomeTilesLogo();gpRenderSlider();
+}
+function renderHomeTilesLogo(){
+  const map={uc:'UC',imo:'ایمو',creditAfghan:'کریدیت افغانستان',creditIran:'کریدیت ایران',netAfghan:'بسته‌های افغانستان',netIran:'انترنت ایران',crypto:'ارز دیجیتال',transfer:'حواله پول',wallet:'کیف پول',cards:'کارت بانکی',support:'پشتیبانی',calc:'ماشین حساب'};
+  Object.entries(map).forEach(([key,label])=>{
+    const el=$('tileIcon_'+key);if(!el)return;
+    const row=gpNetworks.find(n=>String(n.name||'')==='__service_'+key);
+    el.innerHTML=row?.logo_url?`<img src="${esc(row.logo_url)}" alt="${esc(label)}">`:({uc:'🎮',imo:'💎',creditAfghan:'🇦🇫',creditIran:'🇮🇷',netAfghan:'📶',netIran:'🇮🇷',crypto:'₿',transfer:'🌍',wallet:'💳',cards:'🏦',support:'🎧',calc:'🧮'}[key]);
+  });
+  ['home','wallet','cards','support'].forEach(key=>{const el=$('navIcon_'+key);if(!el)return;const row=gpNetworks.find(n=>String(n.name||'')==='__nav_'+key);if(row?.logo_url)el.innerHTML=`<img src="${esc(row.logo_url)}" alt="${key}">`;});
+}
+function gpBannerRows(){return gpNetworks.filter(n=>String(n.name||'').startsWith('__banner_')&&n.logo_url).sort((a,b)=>String(a.name).localeCompare(String(b.name)));}
+let gpSliderIndex=0,gpSliderTimer=null;
+function gpRenderSlider(){
+  const root=$('gpHomeSlider');if(!root)return;
+  const rows=gpBannerRows();
+  const slides=rows.length?rows.map((r,i)=>`<div class="gp-slide${i===gpSliderIndex?' active':''}"><img src="${esc(r.logo_url)}" alt="بنر تبلیغاتی ${i+1}" loading="${i===0?'eager':'lazy'}"></div>`).join(''):`<div class="gp-slide active"><div class="gp-slide-fallback"><div><strong>GURZIVAN PAY</strong><span>پرداخت هوشمند، سریع و مطمئن</span></div></div></div>`;
+  root.querySelectorAll('.gp-slide').forEach(x=>x.remove());
+  root.insertAdjacentHTML('afterbegin',slides);
+  gpSliderIndex=rows.length?Math.min(gpSliderIndex,rows.length-1):0;
+  const dots=$('gpSliderDots');if(dots)dots.innerHTML=rows.length>1?rows.map((r,i)=>`<button class="${i===gpSliderIndex?'active':''}" onclick="gpSliderGo(${i})" aria-label="نمایش تصویر ${i+1}"></button>`).join(''):'';
+  root.querySelectorAll('.gp-slide').forEach((x,i)=>x.classList.toggle('active',i===gpSliderIndex));
+  if(gpSliderTimer)clearInterval(gpSliderTimer);
+  if(rows.length>1)gpSliderTimer=setInterval(()=>gpSliderMove(1),4800);
+}
+function gpSliderGo(i){const rows=gpBannerRows();if(!rows.length)return;gpSliderIndex=(i+rows.length)%rows.length;gpRenderSlider();}
+function gpSliderMove(delta){const rows=gpBannerRows();if(rows.length<2)return;gpSliderGo(gpSliderIndex+delta);}
+(function gpSliderSwipeSetup(){
+  let sx=0;const attach=()=>{const el=$('gpHomeSlider');if(!el||el.dataset.swipeReady)return;el.dataset.swipeReady='1';el.addEventListener('touchstart',e=>{sx=e.changedTouches?.[0]?.clientX||0;},{passive:true});el.addEventListener('touchend',e=>{const ex=e.changedTouches?.[0]?.clientX||sx,dx=ex-sx;if(Math.abs(dx)>45)gpSliderMove(dx>0?-1:1);},{passive:true});};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach,{once:true});else attach();
+})();
+
+
+function renderHome(){
+  if(!current)return;
+  const wn=$('welcomeName');if(wn)wn.textContent=current.name||'کاربر';
+  const mb=$('mainBalance');if(mb)mb.textContent=gpMoneyBoth(gpWallet);
+  const sb2=$('secondaryBalance');if(sb2)sb2.textContent=gpMoney(gpWallet,'IRR');
+  const rl=$('recentList');if(!rl)return;
+  const list=gpLedger.slice(0,recentLimit),total=gpLedger.length;
+  const rc=$('recentCount');if(rc)rc.textContent=total?'('+fa(total)+' مورد)':'';
+  rl.innerHTML=list.map(x=>{
+    const debit=['purchase','admin_debit','debit'].includes(String(x.kind||'').toLowerCase());
+    return `<div class="listitem row between"><span>${esc(x.note||x.kind||'تراکنش')}<small class="muted" style="display:block">${new Date(x.created_at).toLocaleString('fa-IR')}</small></span><b>${debit?'−':'+'}${gpMoneyBoth(Math.abs(x.amount_afn||0))}</b></div>`;
+  }).join('')+((total>recentLimit)?`<button class="btn wide secondary" style="margin-top:10px" onclick="showMoreRecent()">نمایش بیشتر (${fa(total-recentLimit)} مورد دیگر)</button>`:'')||'<p class="muted">هنوز تراکنشی ثبت نشده است.</p>';
+}
+function showMoreRecent(){recentLimit+=5;renderHome();}
+function toggleRecent(){const el=$('recentList');el?.classList.toggle('open');}
+const gpPalettes={ocean:['#087fb5','#35b9ef','#073b62','#e5f7ff'],emerald:['#159c82','#5bd2b4','#075a4c','#e4f8f1'],violet:['#8056ca','#b99aef','#39235f','#f1ebff'],gold:['#d78337','#f1b66e','#71401a','#fff2e4'],ruby:['#d94e83','#f18db2','#6d2442','#fff0f5'],navy:['#334b6c','#7894b8','#172b47','#edf2f8']};
+function gpSetPalette(name){const p=gpPalettes[name];if(!p)return;const r=document.documentElement;r.style.setProperty('--g',p[0]);r.style.setProperty('--g2',p[1]);r.style.setProperty('--dark',p[2]);r.style.setProperty('--mint',p[3]);localStorage.setItem('gp_palette',name);const labels={ocean:'آبی اقیانوسی',emerald:'سبز زمردی',violet:'بنفش لوکس',gold:'طلایی روشن',ruby:'صورتی یاقوتی',navy:'سرمه‌ای'};document.querySelectorAll('.theme-swatch').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-label')===labels[name]?'true':'false'));document.body.style.background=`radial-gradient(ellipse at 12% 8%,#ffffff,transparent 31%),radial-gradient(ellipse at 92% 22%,${p[1]}66,transparent 34%),linear-gradient(145deg,${p[3]},#ffffff 75%,${p[1]}55)`;toast('رنگ برنامه تغییر کرد');}
+try{const saved=localStorage.getItem('gp_palette');if(saved)gpSetPalette(saved);}catch(e){}
+function toggleTheme(){const dark=document.body.classList.toggle('dark');localStorage.setItem('gp_theme',dark?'dark':'light');const b=$('gpThemeButton');if(b)b.textContent=dark?'☀':'☾';}
+try{if(localStorage.getItem('gp_theme')==='dark'){document.body.classList.add('dark');setTimeout(()=>{const b=$('gpThemeButton');if(b)b.textContent='☀'},0)}}catch(e){}
+
+function renderMyCard(targetId){
+  const wrap=$(targetId);if(!wrap)return;
+  if(!gpMyCard||!gpMyCard.card_number){wrap.innerHTML='';return;}
+  const num=gpMyCard.card_number,formatted=num.replace(/(\d{4})(?=\d)/g,'$1 ');
+  const pw=gpProfile?.app_password||gpMyCard?.app_password||sessionPass||'••••••';
+  wrap.innerHTML=`<div class="card3d-wrap"><div class="card3d" onclick="this.classList.toggle('flipped')">
+    <div class="card3d-face">
+      <div class="row between"><b style="letter-spacing:1px;font-size:14px">GURZIVAN</b><span style="font-size:10px;opacity:.85">MASTERCARD</span></div>
+      <div class="chip"></div>
+      <div class="number">${esc(formatted)}</div>
+      <div class="holder">${esc(current?.name||'کاربر')}</div>
+      <div class="bank">کارت شخصی شما</div>
+      <div class="card-balance">موجودی: <b>${gpMoney(gpWallet,currency)}</b><br><button class="pill" onclick="event.stopPropagation();toggleCurrency()">⇄ ${currency==='AFN'?'نمایش تومان':'نمایش افغانی'}</button></div>
+    </div>
+    <div class="card3d-face card3d-back">
+      <div style="text-align:center;font-size:11px;color:#d7f0ff;margin-top:8px">رمز اپلیکیشن (پشت کارت)</div>
+      <div class="pw">${esc(pw)}</div>
+      <div class="cvv">رمز اختصاصی کارت = رمز ورود شما</div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:8px"><button class="copybtn" onclick="gpCopy('${esc(num)}')">کپی شماره کارت</button><button class="copybtn" onclick="gpCopy('${esc(pw)}')">کپی رمز</button></div>`;
+}
+function renderProfile(){
+  if(!current)return;
+  const av=gpProfile?.avatar_url,el=$('profileAvatar');if(!el)return;
+  el.innerHTML=av?`<img src="${esc(av)}">`:esc(((current.name||'U').slice(0,1)||'U').toUpperCase());
+  $('profileName')&&($('profileName').textContent=current.name||'کاربر');
+  $('profileEmail')&&($('profileEmail').textContent=current.email||'—');
+  $('profileCard')&&($('profileCard').textContent=gpProfile?.card_number||gpMyCard?.card_number||'—');
+  $('profilePhone')&&($('profilePhone').textContent=gpProfile?.phone||current.phone||'—');
+  $('profileBalance')&&($('profileBalance').textContent=gpMoneyBoth(gpWallet));
+  $('profileOrders')&&($('profileOrders').textContent=fa(gpOrders.length));
+  $('profileReceipts')&&($('profileReceipts').textContent=fa(gpReceipts.length));
+}
+function editProfile(){
+  openModal('ویرایش نام',`<div class="field"><label>نام کامل</label><input id="editName" value="${esc(gpProfile?.full_name||current?.name||'')}"></div><div class="field"><label>شماره تماس</label><input id="editPhone" value="${esc(gpProfile?.phone||'')}"></div><button class="btn wide" onclick="saveProfile()">ذخیره</button>`);
+}
+async function saveProfile(){
+  const name=$('editName').value.trim(),phone=$('editPhone').value.trim();
+  if(!name)return toast('نام را وارد کنید');
+  try{const {error}=await sb.from('gp_profiles').update({full_name:name,phone}).eq('user_id',current.id);if(error)throw error;
+    current.name=name;gpProfile.full_name=name;gpProfile.phone=phone;closeModal();refreshMenu();renderProfile();renderHome();toast('ذخیره شد');
+  }catch(e){toast('ذخیره ناموفق: '+e.message);}
+}
+async function uploadAvatar(input){const f=input.files?.[0];if(!f)return;try{await gpUploadAvatarFile(f);toast('عکس پروفایل تغییر کرد');}catch(e){toast('آپلود عکس ناموفق: '+e.message);}}
+async function changeMyPassword(){
+  try{
+    const cur=$('profCurPass').value,newp=$('profNewPass').value;
+    if(!cur)return toast('رمز فعلی را وارد کنید');
+    if(newp.length<6)return toast('رمز جدید حداقل ۶ حرف');
+    const {error:se}=await sb.auth.signInWithPassword({email:current.email,password:cur});
+    if(se)return toast('رمز فعلی اشتباه است');
+    const {error}=await sb.auth.updateUser({password:newp});
+    if(error)throw error;
+    sessionPass=newp;
+    await sb.from('gp_profiles').update({app_password:newp}).eq('user_id',current.id);
+    gpProfile.app_password=newp;if(gpMyCard)gpMyCard.app_password=newp;
+    $('profCurPass').value='';$('profNewPass').value='';
+    toast('رمز اپلیکیشن تغییر کرد');renderMyCard('myCardHome');renderMyCard('myCardWallet');
+  }catch(e){toast('تغییر رمز ناموفق: '+e.message);}
+}
+function renderCards(){
+  $('userCards').innerHTML=gpCards.map(c=>cardHTML({bank:c.bank,number:c.card_number,holder:c.holder,iban:c.iban,id:c.id})).join('')||'<div class="glass muted">هنوز کارتی اضافه نشده است.</div>';
+}
+function cardHTML(c){
+  return `<div class="bankcard">
+    <div class="row between"><b>${esc(c.bank||'BANK')}</b><span style="font-size:10px">GURZIVAN PAY</span></div>
+    <div style="width:35px;height:25px;border-radius:7px;background:linear-gradient(135deg,#ffe6a2,#c99b43);margin:12px 0"></div>
+    <div style="font-size:17px;letter-spacing:2px;direction:ltr;text-align:right;font-weight:800">${esc(c.number||'')}</div>
+    <div class="row between" style="margin-top:10px"><span style="font-size:12px">${esc(c.holder||'')}</span><span style="font-size:10px;color:#d7ffea">DEBIT / TRANSFER</span></div>
+    ${c.iban?`<div style="font-size:10px;color:#d7ffea;margin-top:8px">شبا: ${esc(c.iban)}</div>`:''}
+    <div class="row" style="margin-top:10px"><button class="copybtn" onclick="gpCopy('${esc(c.number||'')}')">کپی شماره کارت</button>${c.iban?`<button class="copybtn" onclick="gpCopy('${esc(c.iban)}')">کپی شبا</button>`:''}</div></div>`;
+}
+function renderSupport(){
+  const html=gpSupports.map(s=>{
+    const w=String(s.whatsapp||'').replace(/\D/g,''),tg=String(s.telegram||'').replace(/^@/,'').trim();
+    return `<div class="support"><div><strong>${esc(s.display_name)}</strong><small>${esc(s.whatsapp||'')}${tg?' · تلگرام: @'+esc(tg):''}</small></div>
+      <div class="row">${w?`<button class="btn small secondary" onclick="gpCopy('${w}')">کپی شماره</button><button class="btn small" onclick="openWhatsApp('${w}')">واتساپ ↗</button>`:''}${tg?`<button class="btn small secondary" onclick="gpCopy('@${esc(tg)}')">کپی آیدی</button><button class="btn small" onclick="openTelegram('${esc(tg)}')">تلگرام ↗</button>`:''}</div></div>`;
+  }).join('');
+  $('supportList').innerHTML=html||'<div class="muted">پشتیبانی ثبت نشده است.</div>';
+}
+function openWhatsApp(num){const n=String(num).replace(/\D/g,'');if(!n||n.length<8)return toast('شماره واتساپ ثبت نشده');const text=encodeURIComponent('سلام، از GURZIVAN PAY پیام می‌دهم.');window.location.href='whatsapp://send?phone='+n+'&text='+text;setTimeout(()=>{window.open('https://wa.me/'+n+'?text='+text,'_blank');},600);}
+function openTelegram(u){const name=String(u).replace(/^@/,'').trim();if(!name||name.length<3)return toast('یوزرنیم تلگرام ثبت نشده');window.open('https://t.me/'+name,'_blank');}
+function gpCopy(t){if(!t)return toast('چیزی برای کپی نیست');const done=()=>toast('با موفقیت کپی شد');if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>gpCopyFallback(t));}else gpCopyFallback(t);}
+function gpCopyFallback(t){const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{if(document.execCommand('copy'))toast('با موفقیت کپی شد');else toast('کپی ممکن نشد');}catch(e){toast('کپی ممکن نشد');}x.remove();}
+function toggleCurrency(){currency=currency==='AFN'?'IRR':'AFN';renderHome();renderWallet();toast(currency==='AFN'?'نمایش افغانی':'نمایش تومان');}
+
+function gpReceiptText(v){if(v===null||v===undefined||v==='')return '—';if(typeof v==='object'){try{return JSON.stringify(v)}catch(e){return '—'}}return String(v);}
+function gpReceiptStatus(s){s=String(s||'ثبت‌شده');if(/لغو|رد|ناموفق/.test(s))return ['cancel',s];if(/انتظار|بررسی|در حال/.test(s))return ['pending',s];return ['',s];}
+function gpReceiptRow(label,value){return `<div class="gp-receipt-row"><span>${esc(label)}</span><b>${esc(gpReceiptText(value))}</b></div>`;}
+function gpTrackingCode(item){const raw=String(item.tracking_code||item.id||'').replace(/\D/g,'');return (raw||'0').slice(-8).padStart(8,'0');}
+function gpGenTracking8(){const a=new Uint32Array(1);crypto.getRandomValues(a);return String((a[0]%90000000)+10000000);}
+const gpPayloadLabels={country:'کشور مقصد',amount:'مبلغ',unit:'واحد',province:'ولایت مقصد',recipient:'نام گیرنده',father:'نام پدر گیرنده',phone:'شماره تماس',sender:'نام فرستنده',card_number:'شماره کارت مقصد',bank:'نام بانک مقصد',iban:'شماره شبا',card_holder:'نام صاحب کارت',asset:'نوع ارز',action:'نوع درخواست',wallet:'آدرس کیف پول',network:'شبکه',phone:'شماره موبایل',operator:'شرکت مخابراتی'};
+const gpUnitLabels={AFN:'افغانی',IRR:'تومان',TRY:'لیر'};
+function gpLabelForPayload(k){return gpPayloadLabels[k]||k;}
+function gpValueForPayload(k,v){if(k==='unit')return gpUnitLabels[v]||v;if((k==='amount'||k==='amount_afn')&&Number.isFinite(Number(v)))return fa(v);return gpReceiptText(v);}
+
+function gpReceiptMarkup(kind,item){
+  const created=item.created_at||item.date||new Date().toISOString(),date=new Date(created).toLocaleString('fa-IR');
+  const status=gpReceiptStatus(item.status||(kind==='ledger'?'ثبت‌شده':'در انتظار بررسی'));
+  const tracking=/^\d{8}$/.test(String(item.tracking_code||''))?String(item.tracking_code):gpGenTracking8();
+  let amount=0,unit='AFN',rows='';
+  if(kind==='order'){
+    amount=Number(item.price_afn||0);
+    const target=String(item.target||'');let network='',pureTarget=target;
+    const m=target.match(/^شبکه:\s*([^|]+)\|\s*گیرنده:\s*(.*)$/);
+    if(m){network=m[1].trim();pureTarget=m[2].trim();}
+    rows=gpReceiptRow('نام کاربر',current?.name||gpProfile?.full_name||'کاربر')+gpReceiptRow('ایمیل کاربر',current?.email||'—')+gpReceiptRow('محصول خریداری‌شده',item.product_name)+gpReceiptRow('قیمت محصول',gpMoneyBoth(amount))+(network?gpReceiptRow('شبکه',network):'')+gpReceiptRow('شماره یا آیدی مقصد (برای ارسال بسته)',pureTarget)+gpReceiptRow('کد پیگیری',tracking)+gpReceiptRow('تاریخ و ساعت',date);
+  }else if(kind==='ledger'){
+    amount=Math.abs(Number(item.amount_afn||0));
+    const debit=['purchase','admin_debit','debit'].includes(String(item.kind||'').toLowerCase());
+    rows=gpReceiptRow('نام کاربر',current?.name||gpProfile?.full_name||'کاربر')+gpReceiptRow('نوع تراکنش',debit?'برداشت از کیف پول':'افزایش موجودی')+gpReceiptRow('شرح',item.note||item.kind)+gpReceiptRow('کد پیگیری',tracking)+gpReceiptRow('مانده پس از تراکنش',gpMoneyBoth(item.balance_after_afn||0))+gpReceiptRow('تاریخ و ساعت',date);
+  }else if(kind==='receipt'){
+    amount=Number(item.amount_afn||0);
+    rows=gpReceiptRow('نام کاربر',current?.name||gpProfile?.full_name||'کاربر')+gpReceiptRow('نوع تراکنش','ارسال فیش بانکی')+gpReceiptRow('کد پیگیری کاربر',item.tracking_code||'—')+gpReceiptRow('وضعیت',item.status)+gpReceiptRow('توضیح',item.note||'—')+gpReceiptRow('تاریخ و ساعت',date);
+  }else{
+    const payload=item.payload||{};const title=item.request_type==='transfer'?'درخواست حواله':'درخواست ارز دیجیتال';
+    const entries=Object.entries(payload).filter(([k])=>!['password','token'].includes(k.toLowerCase()));
+    rows=gpReceiptRow('نام کاربر',current?.name||gpProfile?.full_name||'کاربر')+gpReceiptRow('ایمیل کاربر',current?.email||'—')+gpReceiptRow('نوع درخواست',title)+gpReceiptRow('کد پیگیری',tracking)+entries.map(([k,v])=>gpReceiptRow(gpLabelForPayload(k),gpValueForPayload(k,v))).join('')+gpReceiptRow('تاریخ و ساعت',date);
+    amount=Number(payload.amount_afn||payload.amount||0);unit=payload.unit||'AFN';
+  }
+  const money=unit==='AFN'?gpMoneyBoth(amount):`${fa(amount)} ${esc(gpUnitLabels[unit]||unit)}`;
+  const alt=kind==='request'?'':gpMoney(amount,'IRR');
+  const isPending=status[0]==='pending',isCancelled=status[0]==='cancel';
+  const statusIcon=isPending?'…':isCancelled?'×':'✓';
+  return `<div class="gp-receipt" id="gpReceiptPaper">
+    <div class="gp-receipt-brand"><div class="gp-receipt-logo">G</div><strong>GURZIVAN PAY</strong><small>رسید رسمی دیجیتالی تراکنش</small></div>
+    <div class="gp-receipt-statusline"><div><div class="gp-receipt-statusword" style="${isPending?'color:#a36c12;':isCancelled?'color:#bd3444;':''}">${esc(status[1])}</div><small style="color:#285e79">وضعیت سفارش</small></div><div class="gp-receipt-status-icon" style="${isPending?'background:#fff5df;color:#b47b1c;':isCancelled?'background:#ffe9eb;color:#bd3444;':''}">${statusIcon}</div></div>
+    <div class="gp-receipt-amount"><small>مبلغ تراکنش</small><strong>${money}</strong>${alt?`<em>معادل ${alt}</em>`:''}</div>
+    <div class="gp-receipt-rows">${rows}<div class="gp-receipt-row"><span>کد پیگیری رسمی</span><b><span class="receipt-tracking">${esc(tracking)}</span></b></div></div>
+    <div class="gp-receipt-foot">این رسید از اطلاعات ثبت‌شده در حساب ساخته شده است.<br>GURZIVAN PAY · نگهداری رسید برای پیگیری</div>
+    <div class="gp-receipt-actions"><button class="btn" onclick="gpSaveReceiptImage()">ذخیره در گالری</button><button class="btn secondary" onclick="gpShareReceiptImage()">اشتراک‌گذاری</button><button class="btn secondary" onclick="gpCopyReceipt('${esc(tracking)}')">کپی کد پیگیری</button></div>
+  </div>`;
+}
+function gpCopyReceipt(code){gpCopy(code);}
+async function gpReceiptBlob(){
+  const el=$('gpReceiptPaper');if(!el)throw new Error('رسید پیدا نشد');
+  if(!window.html2canvas)throw new Error('کتابخانه تصویرسازی بارگذاری نشد');
+  const canvas=await html2canvas(el,{backgroundColor:'#f6fbff',scale:3,useCORS:true,allowTaint:false,logging:false,
+    onclone:doc=>{
+      const p=doc.getElementById('gpReceiptPaper');if(!p)return;
+      const a=p.querySelector('.gp-receipt-actions');if(a)a.style.display='none';
+      p.style.borderRadius='22px';p.style.margin='0';p.style.width='480px';p.style.boxShadow='none';
+    }});
+  return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('ساخت تصویر ناموفق')),'image/png',1));
+}
+async function gpSaveReceiptImage(){
+  try{
+    const blob=await gpReceiptBlob();
+    const file=new File([blob],`GURZIVAN-Receipt-${Date.now()}.png`,{type:'image/png'});
+    if(window.Android?.saveReceiptImage){
+      const r=new FileReader();r.onloadend=()=>{try{window.Android.saveReceiptImage(String(r.result||'').split(',')[1],file.name);toast('رسید در گالری ذخیره شد');}catch(err){toast('ذخیره در گالری ناموفق بود');}};r.readAsDataURL(blob);return;
+    }
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=file.name;a.setAttribute('download',file.name);a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    toast('فایل تصویر رسید ذخیره شد؛ اگر مرورگر اجازه دهد در تصاویر گوشی قرار می‌گیرد.');
+  }catch(e){console.error(e);toast('ذخیره رسید ناموفق: '+(e.message||e));}
+}
+async function gpShareReceiptImage(){
+  try{
+    const blob=await gpReceiptBlob();
+    const file=new File([blob],`GURZIVAN-Receipt-${Date.now()}.png`,{type:'image/png'});
+    if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'رسید GURZIVAN PAY'});toast('رسید برای اشتراک‌گذاری آماده شد');return;}
+    if(window.Android?.saveReceiptImage){const r=new FileReader();r.onloadend=()=>{try{window.Android.saveReceiptImage(String(r.result||'').split(',')[1],file.name);toast('رسید ذخیره شد؛ از گالری قابل اشتراک‌گذاری است');}catch(e){toast('ذخیره ناموفق');}};r.readAsDataURL(blob);return;}
+    const url=URL.createObjectURL(blob);window.open(url,'_blank');toast('تصویر در تب جدید باز شد؛ نگه داشته و «اشتراک‌گذاری تصویر» را بزنید');
+  }catch(e){if(e.name!=='AbortError')toast('اشتراک‌گذاری ناموفق: '+(e.message||e));}
+}
+function gpShowReceipt(kind,id){
+  let item=kind==='order'?gpOrders.find(x=>String(x.id)===String(id)):kind==='ledger'?gpLedger.find(x=>String(x.id)===String(id)):kind==='receipt'?gpReceipts.find(x=>String(x.id)===String(id)):gpRequests.find(x=>String(x.id)===String(id));
+  if(!item)return toast('رسید پیدا نشد');
+  openModal('رسید دیجیتالی تراکنش',gpReceiptMarkup(kind,item));
+}
+function gpReceiptCard(kind,item){
+  const id=item.id||item.reference_id||'',tracking=/^\d{8}$/.test(String(item.tracking_code||''))?String(item.tracking_code):gpTrackingCode(item);
+  let title=kind==='order'?(item.product_name||'خرید بسته'):kind==='ledger'?(item.note||item.kind||'تراکنش کیف پول'):kind==='receipt'?'فیش بانکی':(item.request_type==='transfer'?'حواله':item.request_type==='credit'?'درخواست کریدیت':'ارز دیجیتال');
+  let amount=kind==='order'?Number(item.price_afn||0):kind==='ledger'?Math.abs(Number(item.amount_afn||0)):kind==='receipt'?Number(item.amount_afn||0):Number(item.payload?.amount_afn||item.payload?.amount||0);
+  let date=new Date(item.created_at||item.date||Date.now()).toLocaleString('fa-IR');
+  let status=kind==='ledger'?'ثبت‌شده':(item.status||'در انتظار بررسی');
+  const cls=/لغو|رد|ناموفق/.test(status)?'bad':/انتظار|بررسی|در حال/.test(status)?'warn':'';
+  const amountLabel=kind==='request'&&item.payload?.unit==='IRR'?`${fa(amount)} تومان · ${fa(amount/gpRate)} افغانی`:gpMoneyBoth(amount);
+  return `<div class="receipt-entry"><div class="receipt-entry-top"><div><div class="receipt-entry-title">${esc(title)}</div><div class="receipt-entry-meta">${esc(date)}</div></div><div class="receipt-entry-amount">${amountLabel}</div></div><div class="receipt-entry-bottom"><span class="tag ${cls}">${esc(status)}</span><span class="receipt-tracking" onclick="gpCopy('${esc(tracking)}')">${esc(tracking)}</span></div><button class="receipt-open" onclick="gpShowReceipt('${kind}','${esc(String(id))}')">مشاهده رسید سه‌بعدی</button><div class="row" style="margin-top:8px"><button class="btn small secondary" style="flex:1" onclick="gpShowReceipt('${kind}','${esc(String(id))}');setTimeout(()=>gpSaveReceiptImage(),350)">ذخیره در گالری</button><button class="btn small" style="flex:1" onclick="gpShowReceipt('${kind}','${esc(String(id))}');setTimeout(()=>gpShareReceiptImage(),350)">اشتراک‌گذاری</button></div></div>`;
+}
+function renderWallet(){
+  if(!current)return;
+  const wb=$('walletBalance');if(wb)wb.textContent=gpMoneyBoth(gpWallet);
+  const wa=$('walletAlt');if(wa)wa.textContent=gpMoney(gpWallet,'IRR');
+  const wh=$('walletHistory');if(!wh)return;
+  const all=[];gpLedger.forEach(x=>all.push({kind:'ledger',item:x}));gpOrders.forEach(x=>all.push({kind:'order',item:x}));gpRequests.forEach(x=>all.push({kind:'request',item:x}));gpReceipts.forEach(x=>all.push({kind:'receipt',item:x}));
+  all.sort((a,b)=>new Date(b.item.created_at||0)-new Date(a.item.created_at||0));
+  if(!all.length){wh.innerHTML='<div class="muted">هنوز تراکنشی ثبت نشده است.</div>';return;}
+  wh.innerHTML=`<div class="receipt-list">${all.map(o=>gpReceiptCard(o.kind,o.item)).join('')}</div>`;
+}
+function gpIsActiveProduct(p){return p&&(p.active===true||p.active===1||p.active==='true')&&Number(p.price_afn)>0;}
+
+async function openService(type){
+  if(!current?.id)return toast('ابتدا وارد حساب شوید');
+  if(type==='transfer')return openTransferForm();
+  if(type==='crypto')return openCryptoForm();
+  if(type==='creditAfghan'||type==='creditIran')return gpOpenCreditForm(type);
+  const title=gpGroupName(type);openModal(title,'<p class="muted">در حال دریافت بسته‌ها…</p>');
+  try{
+    const {data,error}=await sb.from('gp_products').select('*').eq('category',type).order('sort_order',{ascending:true}).order('created_at',{ascending:true});
+    if(error)throw error;const list=data||[];
+    gpProducts=[...gpProducts.filter(p=>p.category!==type),...list];
+    const nets=gpNetworkFor(type);
+    if(nets){
+      $('modalBody').innerHTML=`<div class="guide">شبکه را انتخاب کنید تا بسته‌های همان شبکه نمایش داده شود.</div><div class="net-grid">${nets.map(n=>`<button class="net-card" onclick="gpShowNetworkPackages('${type}','${esc(n.name)}')"><span class="net-logo" style="background:linear-gradient(145deg,${n.color},#075078)">${gpNetworkLogo(type,n.name)}</span><span class="net-name">${esc(n.name)}</span></button>`).join('')}</div><div id="gpNetworkPackages" class="glass"><p class="muted">ابتدا شبکه موردنظر را انتخاب کنید.</p></div>`;
+      return;
+    }
+    gpRenderPackageList(type,list);
+  }catch(e){$('modalBody').innerHTML=`<div class="notice">دریافت ناموفق: ${esc(e.message||e)}</div>`;}
+}
+function gpShowNetworkPackages(type,network){
+  const list=gpProducts.filter(p=>p.category===type&&(String(p.name||'').startsWith(network+' — ')||String(p.name||'').startsWith(network+' - ')||String(p.network||'')===network));
+  gpRenderPackageList(type,list,network);
+  document.querySelectorAll('#modalBody .net-card').forEach(c=>c.classList.toggle('on',c.textContent.includes(network)));
+}
+function gpRenderPackageList(type,list,network=''){
+  const target=$('gpNetworkPackages')||$('modalBody');
+  const packHtml=list.map(x=>{
+    const ready=gpIsActiveProduct(x),cleanName=String(x.name||'').replace(/^[^—-]+\s*[—-]\s*/,'');
+    return `<div class="listitem"><div class="row between"><b>${esc(cleanName)}</b><span class="tag">${ready?gpMoneyBoth(x.price_afn):'قیمت تعیین نشده'}</span></div>${ready?`<p class="muted">قیمت به هر دو واحد نمایش داده شده است.</p><button class="btn small wide" onclick="gpChooseProduct('${x.id}')">انتخاب این بسته</button>`:`<p class="muted">این بسته هنوز قیمت‌گذاری نشده.</p>`}</div>`;
+  }).join('');
+  target.innerHTML=`${network?`<h3>${esc(network)} · بسته‌ها</h3>`:''}${packHtml||'<div class="notice">برای این شبکه هنوز بسته‌ای ثبت نشده است.</div>'}<div id="gpOrderForm"></div>`;
+}
+function gpChooseProduct(id){
+  const x=gpProducts.find(p=>String(p.id)===String(id));if(!x)return toast('بسته پیدا نشد');
+  if(!gpIsActiveProduct(x))return toast('این بسته فعال نیست');
+  const group=gpGroups.find(g=>g[0]===x.category),targetLabel=group?.[2]||'شماره یا شناسه گیرنده';
+  const networks=gpNetworkFor(x.category);let networkBlock='';
+  if(networks){
+    networkBlock=`<div class="field"><label>انتخاب شبکه</label><div class="net-grid" id="gpNetworkGrid">
+      ${networks.map((n,i)=>`<button type="button" class="net-card${i===0?' on':''}" data-net="${esc(n.name)}" onclick="selectNetwork(this)">
+        <span class="tick">✓</span><span class="net-logo" style="background:linear-gradient(145deg,${n.color},#063d2d)">${gpNetworkLogo(x.category,n.name)}</span><span class="net-name">${esc(n.name)}</span>
+      </button>`).join('')}
+    </div></div>`;
+  }
+  const targetPlaceholder=x.category==='imo'?'شناسه یا شماره حساب ایمو':x.category==='uc'?'شناسه بازیکن پابجی':targetLabel;
+  const phoneInput=['creditAfghan','netAfghan','creditIran','netIran'].includes(x.category)?'tel':'text';
+  $('gpOrderForm').innerHTML=`<hr><div class="glass"><h3 style="margin-top:0">مشخصات سفارش</h3><b>${esc(x.name)}</b><p>قیمت نهایی: <strong>${gpMoneyBoth(x.price_afn)}</strong></p>${networkBlock}<div class="field"><label>${esc(targetLabel)}</label><input id="gpOrderTarget" type="${phoneInput}" inputmode="${phoneInput==='tel'?'numeric':'text'}" required minlength="${phoneInput==='tel'?7:3}" maxlength="${phoneInput==='tel'?15:120}" placeholder="${esc(targetPlaceholder)}" autocomplete="off" ${phoneInput==='tel'?`oninput="this.value=this.value.replace(/[^0-9+]/g,'');gpAutoDetectNetwork('${x.category}',this.value)"`:''}></div><p class="muted">موجودی فعلی: <b>${gpMoneyBoth(gpWallet)}</b></p><button class="btn wide" onclick="gpBuy('${x.id}')">تأیید سفارش و پرداخت</button></div>`;
+}
+function gpAutoDetectNetwork(type,v){
+  const found=['creditIran','netIran'].includes(type)?gpDetectIranNetwork(v):gpDetectAfghanNetwork(v);
+  const grid=$('gpNetworkGrid');if(!grid)return;
+  grid.querySelectorAll('.net-card').forEach(c=>c.classList.toggle('on',!!found&&c.dataset.net===found));
+}
+function gpDetectAfghanNetwork(v){const n=String(v||'').replace(/\D/g,'').replace(/^93/,'0');const p=n.slice(0,3);const map={'079':'روشن','072':'روشن','073':'روشن','078':'اتصالات','077':'اتصالات','076':'اتصالات','070':'افغان بیسم','071':'افغان بیسم','074':'سلام','075':'اتوما'};return map[p]||null;}
+function gpDetectIranNetwork(v){const n=String(v||'').replace(/\D/g,'').replace(/^98/,'0');const p=n.slice(0,4);if(['0910','0911','0912','0913','0914','0915','0916','0917','0918','0919'].includes(p))return 'همراه اول';if(['0901','0902','0903','0904','0905','0930','0933','0935','0936','0937','0938','0939'].includes(p))return 'ایرانسل';if(['0920','0921','0922'].includes(p))return 'رایتل';return null;}
+function selectNetwork(el){const grid=el.parentElement;grid.querySelectorAll('.net-card').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+
+async function gpOpenCreditForm(type){
+  const iran=type==='creditIran',nets=iran?gpIranNetworks:gpAfghanNetworks;
+  openModal(iran?'کریدیت ایران':'کریدیت افغانستان',`<div class="glass credit-clean">
+    <div class="guide">شماره موبایل را وارد کنید؛ شبکه به‌صورت خودکار تشخیص داده می‌شود. مبلغ دلخواه را بنویسید تا درخواست برای بررسی مدیر ارسال شود.</div>
+    <div class="field"><label>شماره موبایل</label><input id="gpCreditPhone" type="tel" inputmode="numeric" maxlength="16" placeholder="شماره موبایل" oninput="gpCreditDetect('${type}',this.value)"></div>
+    <div class="listitem"><div class="row between"><b>شرکت تشخیص‌شده</b><strong id="gpCreditDetected">شماره را وارد کنید</strong></div></div>
+    <div class="field"><label>مقدار کریدیت (${iran?'تومان':'افغانی'})</label><input id="gpCreditAmount" type="number" min="1" step="1" placeholder="مبلغ موردنظر" oninput="gpUpdateMoneyPreview('gpCreditAmount','gpCreditPreview','${iran?'IRR':'AFN'}')"><small id="gpCreditPreview" class="muted">معادل: —</small></div>
+    <button class="btn wide" onclick="gpSubmitCredit('${type}')">ثبت درخواست برای تأیید مدیر</button>
+    <p class="muted">درخواست پس از ثبت در پنل مدیریت نمایش داده می‌شود و تا بررسی مدیر در حالت انتظار می‌ماند.</p>
+  </div>`);
+}
+function gpCreditDetect(type,v){
+  const found=type==='creditIran'?gpDetectIranNetwork(v):gpDetectAfghanNetwork(v);
+  const out=$('gpCreditDetected');if(out)out.textContent=found||'شرکت تشخیص نشد؛ شماره را بررسی کنید';
+  return found;
+}
+async function gpSubmitCredit(type){
+  const phone=String($('gpCreditPhone')?.value||'').trim();
+  const amount=Number($('gpCreditAmount')?.value);
+  const network=gpCreditDetect(type,phone);
+  const digits=phone.replace(/\D/g,'');
+  if(digits.length<(type==='creditIran'?10:9))return toast('شماره موبایل کامل و معتبر وارد کنید');
+  if(!network)return toast('شرکت از روی شماره تشخیص نشد؛ شماره را بررسی کنید');
+  if(!Number.isFinite(amount)||amount<=0)return toast('مبلغ کریدیت را درست وارد کنید');
+  const iran=type==='creditIran',unit=iran?'IRR':'AFN';
+  const payload={country:iran?'ایران':'افغانستان',network,phone,amount,unit};
+  const amountAfn=iran?amount/gpRate:amount;
+  if(!Number.isFinite(amountAfn)||amountAfn<=0)return toast('مبلغ قابل پرداخت معتبر نیست');
+  if(gpWallet+0.000001<amountAfn)return toast('موجودی کافی نیست؛ درخواست ثبت نشد.');
+  const ok=await showDialog('ثبت درخواست کریدیت',`درخواست ${fa(amount)} ${iran?'تومان':'افغانی'} برای ${network} ثبت شود؟ مبلغ ${gpMoneyBoth(amountAfn)} فوراً از کیف پول کسر می‌شود.`,'📱','ثبت و پرداخت','انصراف',false);
+  if(!ok)return;
+  try{
+    const {data,error}=await sb.rpc('gp_create_request_with_payment',{p_type:'credit',p_payload:payload,p_amount_afn:amountAfn});
+    if(error)throw error;
+    closeModal();
+    let requestId=(Array.isArray(data)?data[0]:data)?.request_id||(Array.isArray(data)?data[0]:data)?.id||((typeof data==='string')?data:null);
+    try{
+      if(!requestId){
+        const {data:latest,error:findError}=await sb.from('gp_requests').select('id').eq('user_id',current.id).eq('request_type','credit').order('created_at',{ascending:false}).limit(1).maybeSingle();
+        if(findError)throw findError;requestId=latest?.id||null;
+      }
+    }catch(findErr){console.warn('credit request id lookup:',findErr);}
+    try{await gpRefresh();}catch(refreshErr){console.warn('credit request saved; refresh failed',refreshErr);}
+    toast('درخواست کریدیت برای تأیید مدیر ارسال شد');
+    if(requestId)await gpNotifyOrder(null,requestId);else toast('درخواست ثبت شد؛ اعلان خودکار ارسال نشد چون شناسه درخواست دریافت نشد.');
+  }catch(e){console.error('credit request:',e);toast('ثبت درخواست ناموفق: '+(e.message||e));}
+}
+
+let gpBuyingNow=false;
+async function gpBuy(id){
+  if(gpBuyingNow)return toast('درخواست خرید در حال پردازش است');
+  const x=gpProducts.find(p=>String(p.id)===String(id));if(!x||!gpIsActiveProduct(x))return toast('بسته فعال نیست');
+  const target=$('gpOrderTarget')?.value.trim()||'',netEl=document.querySelector('#gpNetworkGrid .net-card.on'),network=netEl?netEl.dataset.net:'';
+  if(target.length<3)return toast('آیدی یا شماره معتبر وارد کنید');
+  if(gpWallet+0.000001<Number(x.price_afn))return toast('موجودی کافی نیست');
+  const fullTarget=network?`شبکه: ${network} | گیرنده: ${target}`:target;
+  const ok=await showDialog('تأیید خرید','آیا بسته «'+x.name+'» به قیمت '+gpMoneyBoth(x.price_afn)+' خریداری شود؟','🛒','تأیید و پرداخت','انصراف',false);
+  if(!ok)return;
+  let result;gpBuyingNow=true;
+  try{const {data,error}=await sb.rpc('gp_create_order',{p_product_id:x.id,p_target:fullTarget});if(error)throw error;result=Array.isArray(data)?data[0]:data||{};}
+  catch(e){console.error('gp_create_order:',e);gpBuyingNow=false;const msg=String(e.message||e);toast(/insufficient|balance|موجودی/i.test(msg)?'موجودی کافی نیست؛ سفارش ثبت نشد.':'سفارش ثبت نشد: '+msg);return;}
+  gpBuyingNow=false;closeModal();
+  gpNotifyOrder(result.order_id);
+  try{await gpRefresh();}catch(e){toast('سفارش ثبت شد؛ صفحه را رفرش کنید');return;}
+  renderHome();renderWallet();
+  const code=/^\d{8}$/.test(String(result.tracking_code||''))?String(result.tracking_code):gpGenTracking8();
+  const pseudoOrder=gpOrders.find(o=>String(o.id)===String(result.order_id))||{id:result.order_id||('tmp-'+Date.now()),product_name:x.name,price_afn:x.price_afn,target:fullTarget,status:'در انتظار بررسی',created_at:new Date().toISOString(),tracking_code:code};
+  openModal('رسید سفارش',gpReceiptMarkup('order',pseudoOrder));
+}
+
+async function gpNotifyOrder(orderId,requestId=null){if(!orderId&&!requestId)return;try{const body=orderId?{order_id:orderId}:{request_id:requestId};const {data,error}=await sb.functions.invoke('notify-order',{body});if(error)throw error;if(data?.success===false)throw new Error(data.error||'ارسال پیام ناموفق بود');console.info('Order/request notification result:',data);}catch(e){console.warn('notify-order:',e);}}
+function gpNotifyWhatsApp(text){const sup=gpSupports.find(s=>String(s.whatsapp||'').replace(/\D/g,'').length>5);if(!sup)return;const num=String(sup.whatsapp||'').replace(/\D/g,'');try{window.open('https://wa.me/'+num+'?text='+encodeURIComponent(text),'_blank');}catch(e){}}
+async function gpNotifyTelegram(text){try{await sb.functions.invoke('notify-telegram',{body:{text}});}catch(e){console.warn('telegram:',e);}}
+
+const gpAfghanProvinces=['کابل','کاپیسا','پروان','میدان وردک','لوگر','غزنی','پکتیا','پکتیکا','خوست','ننگرهار','لغمان','کنر','نورستان','بدخشان','تخار','کندز','بغلان','سمنگان','بلخ','جوزجان','سرپل','فاریاب','بادغیس','هرات','فراه','نیمروز','هلمند','قندهار','زابل','ارزگان','دایکندی','بامیان','غور','پنجشیر'];
+function openTransferForm(){
+  openModal('حواله پول — انتخاب کشور',`<p class="muted">کشور مقصد را انتخاب کنید.</p><div class="grid">
+    <button class="tile" onclick="gpTransferFields('ایران')"><span class="tile-icon">🇮🇷</span><b>حواله ایران</b><small>کارت و شبا</small></button>
+    <button class="tile" onclick="gpTransferFields('افغانستان')"><span class="tile-icon">🇦🇫</span><b>حواله افغانستان</b><small>۳۴ ولایت</small></button>
+    <button class="tile" onclick="gpTransferFields('ترکیه')"><span class="tile-icon">🇹🇷</span><b>حواله ترکیه</b><small>کارت و شبا</small></button>
+  </div><div id="gpTransferFields"></div>`);
+}
+function gpTransferFields(country){
+  let fields='';
+  if(country==='افغانستان'){fields=`<div class="field"><label>ولایت مقصد</label><select id="trProvince">${gpAfghanProvinces.map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field"><label>اسم گیرنده</label><input id="trRecipient"></div><div class="field"><label>نام پدر گیرنده</label><input id="trFather"></div><div class="field"><label>شماره تماس گیرنده</label><input id="trPhone" inputmode="tel"></div><div class="field"><label>مبلغ (افغانی)</label><input id="trAmount" type="number" min="1" oninput="gpUpdateMoneyPreview('trAmount','trAmountPreview','AFN')"><small id="trAmountPreview" class="muted">معادل: —</small></div><div class="field"><label>نام فرستنده</label><input id="trSender"></div>`;}
+  else{fields=`<div class="field"><label>شماره کارت مقصد</label><input id="trCard" inputmode="numeric"></div><div class="field"><label>نام بانک مقصد</label><input id="trBank"></div><div class="field"><label>شماره شبا (IBAN)</label><input id="trIban"></div><div class="field"><label>نام صاحب کارت</label><input id="trHolder"></div><div class="field"><label>مبلغ حواله (${country==='ایران'?'تومان':'لیر'})</label><input id="trAmount" type="number" min="1" oninput="gpUpdateMoneyPreview('trAmount','trAmountPreview','${country==='ایران'?'IRR':'TRY'}')"><small id="trAmountPreview" class="muted">معادل: —</small></div>`;}
+  $('gpTransferFields').innerHTML=`<hr><div class="glass"><h3>مشخصات حواله ${country}</h3>${fields}<p class="muted">موجودی فعلی: <b>${gpMoneyBoth(gpWallet)}</b></p><button class="btn wide" onclick="gpSubmitTransfer('${country}')">ثبت و کسر مبلغ</button></div>`;
+}
+async function gpSubmitTransfer(country){
+  try{
+    let payload={country,amount:Number($('trAmount').value),unit:country==='افغانستان'?'AFN':country==='ایران'?'IRR':'TRY'};
+    if(!Number.isFinite(payload.amount)||payload.amount<=0)throw new Error('مبلغ معتبر وارد کنید');
+    if(country==='افغانستان'){Object.assign(payload,{province:$('trProvince').value,recipient:$('trRecipient').value.trim(),father:$('trFather').value.trim(),phone:$('trPhone').value.trim(),sender:$('trSender').value.trim()});if(!payload.recipient||!payload.father||!payload.phone||!payload.sender)throw new Error('مشخصات را تکمیل کنید');}
+    else{Object.assign(payload,{card_number:$('trCard').value.trim(),bank:$('trBank').value.trim(),iban:$('trIban').value.trim(),card_holder:$('trHolder').value.trim()});if(!payload.card_number||!payload.bank||!payload.iban||!payload.card_holder)throw new Error('مشخصات کارت را تکمیل کنید');}
+    let amountAfn=payload.amount;if(payload.unit==='IRR')amountAfn=payload.amount/gpRate;if(payload.unit==='TRY')amountAfn=payload.amount*1200;
+    if(gpWallet+0.000001<amountAfn)throw new Error('موجودی کافی نیست');
+    const ok=await showDialog('تأیید حواله','مبلغ '+gpMoneyBoth(amountAfn)+' از کیف پول کسر شود؟','🌍','تأیید','انصراف',false);
+    if(!ok)return;
+    const {error}=await sb.rpc('gp_create_request_with_payment',{p_type:'transfer',p_payload:payload,p_amount_afn:amountAfn});
+    if(error)throw error;closeModal();await gpRefresh();toast('حواله ثبت شد.');gpNotifyTelegram(`حواله ${country} - ${gpMoneyBoth(amountAfn)} - ${current?.email||''}`);
+  }catch(e){console.error('transfer:',e);toast(e.message||'ثبت ناموفق');}
+}
+function openCryptoForm(){
+  openModal('ارز دیجیتال',`<p class="muted">مشخصات را وارد کنید.</p><div class="field"><label>نوع ارز</label><select id="cryptoType"><option>USDT</option><option>Bitcoin</option><option>Ethereum</option><option>سایر</option></select></div><div class="field"><label>نوع درخواست</label><select id="cryptoAction"><option>خرید</option><option>فروش</option><option>انتقال</option></select></div><div class="field"><label>آدرس کیف پول</label><input id="cryptoAddress"></div><div class="field"><label>مقدار ارز</label><input id="cryptoAmount" type="number" min="0.000001" step="any"></div><div class="field"><label>قیمت معادل افغانی</label><input id="cryptoAmountAfn" type="number" min="1" step="0.01" oninput="gpUpdateMoneyPreview('cryptoAmountAfn','cryptoMoneyPreview','AFN')"><small id="cryptoMoneyPreview" class="muted">معادل: —</small></div><p class="muted">موجودی: <b>${gpMoneyBoth(gpWallet)}</b></p><button class="btn wide" onclick="gpSubmitCrypto()">ثبت و کسر مبلغ</button>`);
+}
+async function gpSubmitCrypto(){
+  try{
+    const payload={asset:$('cryptoType').value,action:$('cryptoAction').value,wallet:$('cryptoAddress').value.trim(),amount:Number($('cryptoAmount').value)};
+    const amountAfn=Number($('cryptoAmountAfn').value);
+    if(!payload.wallet||!Number.isFinite(payload.amount)||payload.amount<=0)throw new Error('آدرس و مقدار معتبر');
+    if(!Number.isFinite(amountAfn)||amountAfn<=0)throw new Error('قیمت معادل افغانی');
+    if(gpWallet+0.000001<amountAfn)throw new Error('موجودی کافی نیست');
+    const ok=await showDialog('تأیید درخواست','مبلغ '+gpMoneyBoth(amountAfn)+' از کیف پول کسر شود؟','₿','تأیید','انصراف',false);
+    if(!ok)return;
+    const {error}=await sb.rpc('gp_create_request_with_payment',{p_type:'crypto',p_payload:payload,p_amount_afn:amountAfn});
+    if(error)throw error;closeModal();await gpRefresh();toast('درخواست ثبت شد.');gpNotifyTelegram(`ارز دیجیتال ${payload.asset} - ${gpMoneyBoth(amountAfn)} - ${current?.email||''}`);
+  }catch(e){console.error('crypto:',e);toast(e.message||'ثبت ناموفق');}
+}
+
+let calcVal='0';
+function openCalc(){openModal('ماشین حساب',`<div class="calc"><div class="calcdisplay" id="calcDisplay">0</div><div class="calcgrid">${['C','⌫','÷','×','7','8','9','−','4','5','6','+','1','2','3','=','0','.','%'].map(k=>`<button class="${'+−×÷%'.includes(k)?'op':''} ${k==='='?'eq':''}" onclick="calcKey('${k}')">${k}</button>`).join('')}</div></div>`);calcVal='0';}
+function calcKey(k){let d=$('calcDisplay');if(!d)return;if(k==='C')calcVal='0';else if(k==='⌫')calcVal=calcVal.slice(0,-1)||'0';else if(k==='='){try{let exp=calcVal.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100');if(!/^[0-9.+*/()-]+$/.test(exp))throw 0;calcVal=String(Function('"use strict";return ('+exp+')')());}catch{calcVal='خطا';}}else calcVal=calcVal==='0'?k:calcVal+k;d.textContent=calcVal;}
+
+function previewReceiptImage(){
+  const f=($('rcImage').files&&$('rcImage').files[0])||($('rcImageCam').files&&$('rcImageCam').files[0]);
+  const img=$('rcPreview');if(!f){img.classList.add('hide');return;}
+  const url=URL.createObjectURL(f);img.src=url;img.classList.remove('hide');
+}
+function updateReceiptConversion(){const t=Number($('rcAmount')?.value||0);if($('rcAfnPreview'))$('rcAfnPreview').textContent=t>0?`معادل: ${fa(t/gpRate)} افغانی · ${fa(t)} تومان`:'معادل: —';}
+async function submitReceipt(){
+  try{
+    const toman=Number($('rcAmount').value),amount=toman/gpRate,tracking=$('rcTracking').value.trim(),note=$('rcNote').value.trim();
+    const file=($('rcImage').files&&$('rcImage').files[0])||($('rcImageCam').files&&$('rcImageCam').files[0]);
+    if(!Number.isFinite(toman)||toman<=0)throw new Error('مبلغ تومان معتبر وارد کنید');
+    if(!/^\d{8}$/.test(tracking))throw new Error('کد پیگیری باید دقیقاً ۸ رقم باشد');
+    let imagePath=null;
+    if(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase(),path=`${current.id}/${Date.now()}.${ext}`;const {error:upErr}=await sb.storage.from('gp_receipts').upload(path,file,{cacheControl:'3600',upsert:false});if(upErr)throw new Error('آپلود ناموفق: '+upErr.message);imagePath=path;}
+    const {error}=await sb.from('gp_receipts').insert({user_id:current.id,amount_afn:amount,tracking_code:tracking,image_path:imagePath,note:note||null});
+    if(error)throw error;
+    $('rcAmount').value='';$('rcTracking').value='';$('rcNote').value='';$('rcImage').value='';$('rcImageCam').value='';$('rcPreview').classList.add('hide');
+    await gpRefresh();renderUserReceipts();toast('فیش ارسال شد');gpNotifyTelegram(`فیش جدید: ${gpMoneyBoth(amount)} - کد: ${tracking} - ${current?.email||''}`);
+  }catch(e){console.error('submitReceipt:',e);toast(e.message||'ارسال ناموفق');}
+}
+function renderUserReceipts(){
+  const inline=$('userReceiptsInline'),box=$('userReceipts'),cnt=$('rcCount');
+  if(cnt)cnt.textContent=gpReceipts.length?'('+fa(gpReceipts.length)+')':'';
+  const html=gpReceipts.length?`<div class="receipt-list">${gpReceipts.map(x=>gpReceiptCard('receipt',x)).join('')}</div>`:'<div class="muted">موردی ثبت نشده.</div>';
+  if(inline)inline.innerHTML=html;if(box)box.innerHTML=html;
+}
+
+function openAdminLogin(){openModal('ورود مدیریت',`<div class="field"><label>ایمیل مدیر</label><input id="adminEmail" type="email"></div><div class="field"><label>رمز عبور</label><input id="adminPassword" type="password"></div><button class="btn wide" onclick="loginAdmin()">ورود</button>`);}
+async function loginAdmin(){
+  const email=$('adminEmail').value.trim().toLowerCase(),password=$('adminPassword').value;
+  if(!email||!password)return toast('ایمیل و رمز');
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;
+    const {data:p,error:pe}=await sb.from('gp_profiles').select('is_admin,full_name,phone').eq('user_id',data.user.id).single();
+    if(pe)throw pe;if(!p.is_admin){await sb.auth.signOut();return toast('دسترسی مدیریت ندارید');}
+    current={id:data.user.id,name:p.full_name||'مدیر',email:data.user.email};sessionPass=password;admin=true;
+    await gpRefresh();closeModal();$('bottomNav')?.classList.remove('hide');refreshMenu();showPage('adminPage');toast('ورود مدیر موفق');
+  }catch(e){toast('ورود ناموفق: '+e.message);}
+}
+async function logoutAdmin(){admin=false;try{await sb.auth.signOut();}catch(e){}current=null;sessionPass='';$('bottomNav')?.classList.add('hide');refreshMenu();showPage('loginPage');}
+function adminGo(tab){document.querySelectorAll('.admin-subpage').forEach(p=>p.classList.remove('active'));const el=$('adminSub_'+tab);if(el)el.classList.add('active');adminTab(tab);}
+function adminBack(){document.querySelectorAll('.admin-subpage').forEach(p=>p.classList.remove('active'));$('adminHome')?.classList.add('active');}
+async function adminTab(tab){
+  if(!admin){openAdminLogin();return;}
+  try{if(tab==='users')return adminRenderUsers();if(tab==='money')return adminRenderMoney();if(tab==='orders')return adminRenderOrders();if(tab==='requests')return adminRenderRequests();if(tab==='receipts')return adminRenderReceipts();if(tab==='prices')return adminRenderPrices();if(tab==='networks')return adminRenderNetworks();if(tab==='cards')return adminRenderCards();if(tab==='support')return adminRenderSupport();if(tab==='settings')return adminRenderSettings();}
+  catch(e){const box=$('admin'+tab[0].toUpperCase()+tab.slice(1)+'Box');if(box)box.innerHTML=`<div class="notice">خطا: ${esc(e.message||e)}</div>`;}
+}
+async function adminLoadUserMap(){const map={};try{const {data,error}=await sb.rpc('gp_admin_list_users');if(!error&&Array.isArray(data)){data.forEach(u=>map[u.user_id]=u);return map;}}catch(e){}const {data:profs}=await sb.from('gp_profiles').select('user_id,full_name,phone,card_number').order('created_at');(profs||[]).forEach(u=>map[u.user_id]=u);return map;}
+
+async function adminRenderUsers(){
+  const box=$('adminUsersBox');box.innerHTML='<p class="muted">در حال بارگذاری…</p>';
+  let users=[];
+  try{const {data,error}=await sb.rpc('gp_admin_list_users');if(error)throw error;users=data||[];}
+  catch(e){const {data:profiles}=await sb.from('gp_profiles').select('user_id,full_name,phone,card_number,created_at').order('created_at');const {data:ws}=await sb.from('gp_wallets').select('user_id,balance_afn');const wmap={};(ws||[]).forEach(w=>wmap[w.user_id]=Number(w.balance_afn||0));users=(profiles||[]).map(p=>({...p,email:'—',balance_afn:wmap[p.user_id]||0}));}
+  gpUsers=users;
+  box.innerHTML=`<h3>کاربران (${users.length})</h3><div class="field"><label>جستجو</label><input id="userSearch" oninput="filterAdminUsers()" placeholder="ایمیل / نام / شماره کارت..."></div><div id="adminUsersList">${renderUsersList(users)}</div>`;
+}
+function renderUsersList(users){return users.map(u=>`<div class="listitem user-row" onclick="showUserDetail('${u.user_id}')"><div class="row"><div class="avatar">${esc((u.full_name||'?').slice(0,1).toUpperCase())}</div><div style="flex:1"><b>${esc(u.full_name||'—')}</b><p class="muted" style="margin:4px 0">${esc(u.email||'—')}</p><p class="muted" style="margin:0">کارت: ${esc(u.card_number||'—')} · موجودی: <b>${gpMoneyBoth(u.balance_afn||0)}</b></p></div></div></div>`).join('')||'<p class="muted">کاربری وجود ندارد.</p>';}
+function filterAdminUsers(){const q=($('userSearch')?.value||'').trim().toLowerCase();const filtered=gpUsers.filter(u=>(String(u.email||'').toLowerCase().includes(q))||(String(u.full_name||'').toLowerCase().includes(q))||(String(u.card_number||'').includes(q)));$('adminUsersList').innerHTML=renderUsersList(filtered);}
+function showUserDetail(uid){
+  const u=gpUsers.find(x=>x.user_id===uid);if(!u)return;
+  openModal('جزئیات کاربر',`<div class="listitem"><b>نام:</b> ${esc(u.full_name||'—')}</div><div class="listitem"><b>ایمیل:</b> ${esc(u.email||'—')}</div><div class="listitem"><b>موجودی:</b> ${gpMoneyBoth(u.balance_afn||0)}</div><div class="listitem"><b>شماره کارت:</b> <span style="font-family:monospace">${esc(u.card_number||'—')}</span></div>${u.card_number?`<button class="copybtn" onclick="gpCopy('${esc(u.card_number)}')">کپی شماره کارت</button>`:''}<div class="row" style="margin-top:12px"><button class="btn small" onclick="closeModal();adminGo('money');setTimeout(()=>{const x=$('moneyUser');if(x){x.value='${u.user_id}';}},120)">تغییر موجودی</button><button class="btn small danger" onclick="gpDeleteUser('${u.user_id}')">حذف حساب</button></div>`);
+}
+async function gpDeleteUser(uid){
+  const ok=await showDialog('حذف حساب','آیا حساب کاربر برای همیشه حذف شود؟','⚠️','حذف','انصراف',true);
+  if(!ok)return;
+  try{
+    const {error}=await sb.rpc('gp_admin_delete_user',{p_user_id:uid});
+    if(error)throw error;
+    toast('حساب حذف شد');closeModal();adminRenderUsers();
+  }catch(e){toast('حذف ناموفق: '+e.message);}
+}
+async function adminRenderMoney(){
+  const box=$('adminMoneyBox');
+  if(!gpUsers.length){const {data:us}=await sb.from('gp_profiles').select('user_id,full_name,phone').order('created_at');gpUsers=us||[];}
+  box.innerHTML=`<h3>افزایش / کسر موجودی</h3><div class="field"><label>انتخاب کاربر</label><select id="moneyUser">${gpUsers.map(u=>`<option value="${u.user_id}">${esc(u.full_name||'')} — ${esc(u.email||u.phone||'')}</option>`).join('')}</select></div><div class="field"><label>مبلغ</label><input id="moneyAmount" type="number" min="0.01" step="0.01" oninput="gpAdminMoneyPreview()"></div><div class="field"><label>واحد</label><select id="moneyUnit" onchange="gpAdminMoneyPreview()"><option value="IRR">تومان</option><option value="AFN">افغانی</option></select><small id="moneyAmountPreview" class="muted">معادل: —</small></div><div class="field"><label>یادداشت</label><input id="moneyNote"></div><div class="row"><button class="btn wide" onclick="changeMoney(1)">افزودن</button><button class="btn wide danger" onclick="changeMoney(-1)">کسر</button></div>`;
+}
+function gpAdminMoneyPreview(){gpUpdateMoneyPreview('moneyAmount','moneyAmountPreview',$('moneyUnit')?.value||'IRR');}
+async function changeMoney(sign){
+  try{
+    const userId=$('moneyUser').value,amount=Number($('moneyAmount').value),unit=$('moneyUnit').value;
+    if(!userId||!Number.isFinite(amount)||amount<=0)return toast('کاربر و مبلغ معتبر');
+    const delta=(unit==='IRR'?amount/gpRate:amount)*sign;
+    const ok=await showDialog(sign>0?'افزایش موجودی':'کسر موجودی','مبلغ '+fa(amount)+' '+(unit==='AFN'?'افغانی':'تومان')+' تغییر کند؟',sign>0?'💸':'⚠️','تأیید','انصراف',sign<0);
+    if(!ok)return;
+    const {error}=await sb.rpc('gp_admin_adjust_balance',{p_user_id:userId,p_delta_afn:delta,p_note:$('moneyNote').value.trim()||(sign>0?'شارژ توسط مدیریت':'کسر توسط مدیریت')});
+    if(error)throw error;toast('موجودی ثبت شد');await gpRefresh();adminRenderMoney();
+  }catch(e){toast('تغییر ناموفق: '+e.message);}
+}
+function gpAdminCreditRequestsMarkup(rows,umap){
+  const credits=(rows||[]).filter(r=>String(r.request_type||'').toLowerCase()==='credit' || ['افغانستان','ایران'].includes(String((r.payload||{}).country||'')) && (r.payload||{}).phone);
+  return `<h3>درخواست‌های کریدیت (${credits.length})</h3>`+credits.map(r=>{
+    const closed=/تکمیل|لغو|رد|ناموفق/.test(String(r.status||''));
+    const u=umap[r.user_id]||{},p=r.payload||{};
+    const amount=Number(p.amount??p.amount_afn??0),unit=String(p.unit||'AFN').toUpperCase();
+    const amountText=unit==='IRR'?`${fa(amount)} تومان · ${fa(amount/gpRate)} افغانی`:gpMoneyBoth(amount);
+    const details=[`کشور: ${p.country||'—'}`,`شبکه: ${p.network||'—'}`,`شماره: ${p.phone||'—'}`,`مبلغ: ${amountText}`].map(esc).join('<br>');
+    return `<div class="order-card"><div class="row between"><b>کریدیت ${esc(p.country||'')}</b><span class="tag">${esc(r.status||'در انتظار بررسی')}</span></div><p class="order-meta">کاربر: ${esc(u.full_name||'—')}<br>ایمیل: ${esc(u.email||'—')}<br>${details}<br>تاریخ: ${new Date(r.created_at).toLocaleString('fa-IR')}</p>${closed?`<div class="row between"><span class="status-lock">${esc(r.status)}</span><button class="btn small danger" onclick="gpDeleteRequest('${r.id}')">حذف</button></div>`:`<div class="order-actions"><button class="btn small" onclick="gpSetRequestStatus('${r.id}','تکمیل شد')">✅ تأیید</button><button class="btn small danger" onclick="gpSetRequestStatus('${r.id}','رد شد')">⛔ رد</button></div>`}</div>`;
+  }).join('')||'<p class="muted">درخواست کریدیتی ثبت نشده است.</p>';
+}
+async function adminRenderOrders(){
+  const box=$('adminOrdersBox');box.innerHTML='<p class="muted">در حال بارگذاری…</p>';
+  const [{data:ord,error},reqResult,umap]=await Promise.all([sb.from('gp_orders').select('*').order('created_at',{ascending:false}).limit(400),sb.rpc('gp_admin_list_requests'),adminLoadUserMap()]);
+  if(error)throw new Error('دریافت سفارش‌ها ناموفق است: '+error.message+'؛ مجوز SELECT مدیر روی gp_orders را بررسی کنید.');
+  if(reqResult.error)throw new Error('دریافت درخواست‌های کریدیت ناموفق است: '+reqResult.error.message+'؛ SQL اصلاحی gp_admin_list_requests را اجرا کنید.');
+  gpOrders=ord||[];const adminRequests=reqResult.data||[];
+  box.innerHTML=`<h3>سفارش‌ها (${gpOrders.length})</h3>`+gpAdminCreditRequestsMarkup(adminRequests,umap)+gpOrders.map(o=>{
+    const closed=/تکمیل|لغو|رد|ناموفق/.test(String(o.status||'')),cls=/لغو|رد|ناموفق/.test(String(o.status||''))?'rejected':/تکمیل/.test(String(o.status||''))?'done':'';
+    const lockCls=/لغو|رد|ناموفق/.test(String(o.status||''))?'bad':/تکمیل/.test(String(o.status||''))?'':'warn';
+    const u=umap[o.user_id]||{},tracking=/^\d{8}$/.test(String(o.tracking_code||''))?String(o.tracking_code):gpTrackingCode(o);
+    const userName=u.full_name||'—',userEmail=u.email||'—',userPhone=u.phone||'—',userCard=u.card_number||'—';
+    return `<div class="order-card ${cls}"><div class="row between"><b>${esc(o.product_name||'—')}</b><span class="tag">${gpMoneyBoth(o.price_afn)}</span></div>
+      <div class="listitem" style="margin:8px 0"><div class="row"><div class="avatar">${esc(userName.slice(0,1).toUpperCase())}</div><div style="flex:1"><b>${esc(userName)}</b><p class="order-meta" style="margin:2px 0">ایمیل: ${esc(userEmail)}<br>تماس: ${esc(userPhone)}<br>کارت: ${esc(userCard)}</p></div></div></div>
+      <p class="order-meta">گیرنده: ${esc(o.target||'—')}<br>کد پیگیری: <span class="receipt-tracking" onclick="gpCopy('${esc(tracking)}')">${esc(tracking)}</span><br>تاریخ: ${new Date(o.created_at).toLocaleString('fa-IR')}</p>
+      ${closed?`<div class="row between"><span class="status-lock ${lockCls}">${esc(o.status)}</span><button class="btn small danger" onclick="gpDeleteOrder('${o.id}')">حذف</button></div>`:`<div class="order-actions"><button class="btn small" onclick="gpSetOrderStatus('${o.id}','تکمیل شد')">✅ تأیید</button><button class="btn small danger" onclick="gpSetOrderStatus('${o.id}','لغو شد')">⛔ رد</button><button class="btn small secondary" onclick="gpShowReceipt('order','${o.id}')">رسید</button></div>`}</div>`;
+  }).join('')||'<p class="muted">سفارشی ثبت نشده.</p>';
+}
+async function adminRenderRequests(){
+  const box=$('adminRequestsBox');box.innerHTML='<p class="muted">در حال بارگذاری…</p>';
+  const [{data:req,error},umap]=await Promise.all([sb.rpc('gp_admin_list_requests'),adminLoadUserMap()]);
+  if(error)throw new Error('دریافت درخواست‌ها ناموفق است: '+error.message+'؛ دستور SQL اصلاحی را اجرا کنید.');gpRequests=req||[];
+  box.innerHTML=`<h3>درخواست‌ها و کریدیت (${gpRequests.length})</h3><p class="muted">درخواست‌های کریدیت افغانستان و ایران در همین بخش نمایش داده می‌شوند.</p>`+gpRequests.map(r=>{
+    const closed=/تکمیل|لغو|رد|ناموفق/.test(String(r.status||'')),lockCls=/لغو|رد|ناموفق/.test(String(r.status||''))?'bad':/تکمیل/.test(String(r.status||''))?'':'warn';
+    const u=umap[r.user_id]||{},tracking=/^\d{8}$/.test(String(r.tracking_code||''))?String(r.tracking_code):gpTrackingCode(r);
+    const userName=u.full_name||'—',userEmail=u.email||'—',userPhone=u.phone||'—',userCard=u.card_number||'—';
+    const payload=r.payload||{},details=Object.entries(payload).map(([k,v])=>{let shown=gpValueForPayload(k,v);if(k==='amount_afn'&&Number.isFinite(Number(v)))shown=gpMoneyBoth(Number(v));else if(k==='amount'&&Number.isFinite(Number(v))){shown=payload.unit==='IRR'?`${fa(v)} تومان · ${fa(Number(v)/gpRate)} افغانی`:payload.unit==='AFN'?gpMoneyBoth(Number(v)):fa(v);}return `${esc(gpLabelForPayload(k))}: ${esc(shown)}`;}).join('<br>');
+    const requestTitle=r.request_type==='transfer'?'حواله':r.request_type==='credit'?'درخواست کریدیت': 'ارز دیجیتال';
+    return `<div class="order-card"><b>${requestTitle}</b>
+      <div class="listitem" style="margin:8px 0"><div class="row"><div class="avatar">${esc(userName.slice(0,1).toUpperCase())}</div><div style="flex:1"><b>${esc(userName)}</b><p class="order-meta" style="margin:2px 0">ایمیل: ${esc(userEmail)}<br>تماس: ${esc(userPhone)}<br>کارت: ${esc(userCard)}</p></div></div></div>
+      <p class="order-meta">${details}<br>کد پیگیری: <span class="receipt-tracking" onclick="gpCopy('${esc(tracking)}')">${esc(tracking)}</span><br>تاریخ: ${new Date(r.created_at).toLocaleString('fa-IR')}</p>
+      ${closed?`<div class="row between"><span class="status-lock ${lockCls}">${esc(r.status)}</span><button class="btn small danger" onclick="gpDeleteRequest('${r.id}')">حذف</button></div>`:`<div class="order-actions"><button class="btn small" onclick="gpSetRequestStatus('${r.id}','تکمیل شد')">✅ تأیید</button><button class="btn small danger" onclick="gpSetRequestStatus('${r.id}','رد شد')">⛔ رد</button><button class="btn small secondary" onclick="gpShowReceipt('request','${r.id}')">رسید</button></div>`}</div>`;
+  }).join('')||'<p class="muted">درخواستی ثبت نشده.</p>';
+}
+async function adminRenderReceipts(){
+  const box=$('adminReceiptsBox');box.innerHTML='<p class="muted">در حال بارگذاری…</p>';
+  const [{data:recs,error},umap]=await Promise.all([sb.from('gp_receipts').select('*').order('created_at',{ascending:false}).limit(400),adminLoadUserMap()]);
+  if(error)throw error;gpReceipts=recs||[];
+  box.innerHTML=`<h3>فیش‌های بانکی (${gpReceipts.length})</h3>`+gpReceipts.map(r=>{
+    const closed=/تایید|لغو|رد|ناموفق/.test(String(r.status||'')),lockCls=/لغو|رد|ناموفق/.test(String(r.status||''))?'bad':/تایید/.test(String(r.status||''))?'':'warn';
+    const u=umap[r.user_id]||{},userName=u.full_name||'—',userEmail=u.email||'—';
+    const imgUrl=r.image_path?sb.storage.from('gp_receipts').getPublicUrl(r.image_path).data.publicUrl:'';
+    const tracking=/^\d{8}$/.test(String(r.tracking_code||''))?String(r.tracking_code):gpTrackingCode(r);
+    return `<div class="order-card"><b>فیش بانکی</b>
+      <div class="listitem" style="margin:8px 0"><div class="row"><div class="avatar">${esc(userName.slice(0,1).toUpperCase())}</div><div style="flex:1"><b>${esc(userName)}</b><p class="order-meta" style="margin:2px 0">ایمیل: ${esc(userEmail)}<br>کارت: ${esc(u.card_number||'—')}</p></div></div></div>
+      <p class="order-meta">مبلغ: <b>${gpMoneyBoth(r.amount_afn)}</b><br>کد پیگیری: <span class="receipt-tracking" onclick="gpCopy('${esc(tracking)}')">${esc(tracking)}</span><br>وضعیت: ${esc(r.status)}<br>توضیح: ${esc(r.note||'—')}<br>تاریخ: ${new Date(r.created_at).toLocaleString('fa-IR')}</p>
+      ${imgUrl?`<div class="admin-receipt-preview"><img src="${esc(imgUrl)}?v=${encodeURIComponent(r.created_at||r.id)}" class="imgpreview" loading="lazy"></div>`:''}
+      ${closed?`<div class="row between"><span class="status-lock ${lockCls}">${esc(r.status)}</span><button class="btn small danger" onclick="adminDeleteReceipt('${r.id}')">حذف</button></div>`:`<div class="order-actions"><button class="btn small" onclick="adminSetReceiptStatus('${r.id}','تایید شد')">✅ تأیید و شارژ</button><button class="btn small danger" onclick="adminSetReceiptStatus('${r.id}','رد شد')">⛔ رد</button></div>`}</div>`;
+  }).join('')||'<p class="muted">فیشی ثبت نشده.</p>';
+}
+
+async function adminRenderNetworks(){
+  const box=$('adminNetworksBox');
+  const nets=await gpLoadNetworks();
+  gpNetworks=nets;
+  const allNets=[
+    ...gpAfghanNetworks.map(n=>({name:n.name,country:'AF'})),
+    ...gpIranNetworks.map(n=>({name:n.name,country:'IR'})),
+    {name:'UC',country:'پابجی'},{name:'ایمو',country:'الماس'}
+  ];
+  box.innerHTML=`<h3>لوگوی شبکه‌ها و خدمات</h3><div class="notice">لوگوهای شبکه‌ها، آیکن خدمات و بنرهای صفحه اصلی از این بخش آپلود و در حساب تمام کاربران نمایش داده می‌شوند. تصاویر در فضای ذخیره‌سازی آنلاین برنامه نگهداری می‌شوند.</div>
+    <h4>آیکن خدمات صفحه اصلی</h4>
+    ${[['uc','خرید UC پابجی'],['imo','الماس ایمو'],['creditAfghan','کریدیت افغانستان'],['creditIran','کریدیت ایران'],['netAfghan','بسته‌های افغانستان'],['netIran','انترنت ایران'],['crypto','ارز دیجیتال'],['transfer','حواله پول'],['wallet','کیف پول'],['cards','کارت‌های بانکی'],['support','پشتیبانی'],['calc','ماشین حساب']].map(([key,label])=>{const cur=nets.find(x=>x.name==='__service_'+key);return `<div class="listitem"><div class="row between"><b>${label}</b>${cur?.logo_url?`<img src="${esc(cur.logo_url)}" style="width:42px;height:42px;object-fit:contain;border-radius:10px;background:white">`:''}</div><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="gpUploadNetLogo('__service_${key}',this)"><small class="muted">آپلود یا جایگزینی آیکن</small></div>`;}).join('')}
+    <h4>آیکن‌های منوی پایین</h4><div class="notice">چهار آیکن خانه، کیف پول، کارت‌ها و پشتیبانی را جداگانه آپلود یا جایگزین کنید.</div>
+    ${[['home','خانه'],['wallet','کیف پول'],['cards','کارت‌ها'],['support','پشتیبانی']].map(([key,label])=>{const cur=nets.find(x=>x.name==='__nav_'+key);return `<div class="listitem"><div class="row between"><b>${label}</b>${cur?.logo_url?`<img src="${esc(cur.logo_url)}" style="width:42px;height:42px;object-fit:contain;border-radius:12px;background:white;padding:3px">`:''}</div><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="gpUploadNetLogo('__nav_${key}',this)"><small class="muted">آیکن نوار پایین</small></div>`;}).join('')}
+    <h4>اسلایدر تبلیغاتی صفحه اصلی</h4><div class="notice">چند تصویر اضافه کنید تا به‌صورت خودکار و متحرک جابه‌جا شوند. تصاویر کامل و بدون برش نمایش داده می‌شوند.</div>
+    <div class="listitem"><input type="file" accept="image/*" multiple onchange="gpUploadBanners(this)"><small class="muted">انتخاب یک یا چند تصویر تبلیغاتی</small></div>
+    ${nets.filter(x=>String(x.name||'').startsWith('__banner_')).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<div class="listitem row between"><img src="${esc(x.logo_url)}" style="width:120px;height:68px;object-fit:contain;border-radius:12px;background:#eaf8ff;padding:3px"><span class="muted">بنر صفحه اصلی</span><button class="btn small danger" onclick="gpDeleteAsset('${esc(x.name)}')">حذف</button></div>`).join('')||'<p class="muted">هنوز بنری آپلود نشده است.</p>'}
+    <h4>لوگوی شبکه‌ها</h4>
+    ${allNets.map(n=>{
+      const cur=nets.find(x=>String(x.name||'').trim()===n.name);
+      return `<div class="listitem">
+        <div class="row between"><b>${esc(n.name)}</b><span class="tag">${esc(n.country)}</span></div>
+        <div class="row" style="margin-top:6px">
+          <span class="net-logo" style="width:44px;height:44px;background:#fff">${cur?.logo_url?`<img src="${esc(cur.logo_url)}">`:esc(n.name.slice(0,1))}</span>
+          <input type="file" accept="image/*" onchange="gpUploadNetLogo('${esc(n.name)}',this)" style="flex:1">
+        </div>
+      </div>`;
+    }).join('')}`;
+}
+async function gpUploadNetLogo(name,input){
+  const f=input.files?.[0];if(!f)return;
+  try{
+    if(!f.type||!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type))throw new Error('فقط PNG، JPG، WEBP یا GIF انتخاب کنید');
+    if(f.size>5*1024*1024)throw new Error('حجم لوگو باید کمتر از ۵ مگابایت باشد');
+    const ext=({'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif'})[f.type];
+    const slug=String(name).normalize('NFKD').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').toLowerCase()||'network';
+    const path=`network-logos/${slug}_${Date.now()}.${ext}`;
+    const {error:upErr}=await sb.storage.from('gp_assets').upload(path,f,{cacheControl:'3600',upsert:true,contentType:f.type});
+    if(upErr)throw new Error('خطای ذخیره عکس در فضای فایل: '+upErr.message);
+    const {data:pub}=sb.storage.from('gp_assets').getPublicUrl(path);
+    if(!pub?.publicUrl)throw new Error('لینک عمومی عکس ساخته نشد');
+    const arr=await gpLoadNetworks();
+    const idx=arr.findIndex(x=>String(x.name||'').trim()===name);
+    if(idx>=0)arr[idx].logo_url=pub.publicUrl;else arr.push({name,logo_url:pub.publicUrl});
+    await gpSaveNetworks(arr);
+    gpNetworks=arr;
+    toast('لوگو با موفقیت ذخیره شد');
+    await adminRenderNetworks();renderHomeTilesLogo();
+  }catch(e){console.error('network logo upload:',e);toast('آپلود لوگو ناموفق: '+(e.message||e));}
+  finally{input.value='';}
+}
+
+
+async function gpUploadBanners(input){
+  const files=[...(input.files||[])];if(!files.length)return;
+  try{
+    const arr=await gpLoadNetworks();let seq=arr.filter(x=>String(x.name||'').startsWith('__banner_')).length+1;
+    for(const f of files){
+      if(!f.type.startsWith('image/'))throw new Error('فقط فایل تصویری انتخاب کنید');
+      if(f.size>8*1024*1024)throw new Error('حجم هر بنر حداکثر ۸ مگابایت باشد');
+      const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      const path=`home-banners/banner_${Date.now()}_${seq}.${ext}`;
+      const {error}=await sb.storage.from('gp_assets').upload(path,f,{cacheControl:'3600',upsert:false,contentType:f.type});if(error)throw error;
+      const {data}=sb.storage.from('gp_assets').getPublicUrl(path);
+      arr.push({name:'__banner_'+String(seq).padStart(3,'0'),logo_url:data.publicUrl});seq++;
+    }
+    await gpSaveNetworks(arr);gpNetworks=arr;gpRenderSlider();await adminRenderNetworks();toast('بنرها با موفقیت آپلود شدند');
+  }catch(e){console.error(e);toast('آپلود بنر ناموفق: '+(e.message||e));}finally{input.value='';}
+}
+async function gpDeleteAsset(name){
+  const ok=await showDialog('حذف تصویر','این تصویر از نمایش حذف شود؟','🗑','حذف','انصراف',true);if(!ok)return;
+  try{const arr=(await gpLoadNetworks()).filter(x=>x.name!==name);await gpSaveNetworks(arr);gpNetworks=arr;gpRenderSlider();renderHomeTilesLogo();await adminRenderNetworks();toast('تصویر حذف شد');}catch(e){toast('حذف ناموفق: '+(e.message||e));}
+}
+
+async function adminRenderPrices(){
+  const box=$('adminPricesBox');
+  const {data:prod,error}=await sb.from('gp_products').select('*').order('category').order('sort_order');
+  if(error)throw error;gpProducts=prod||[];
+  const cats=gpPriceGroups.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+  box.innerHTML=`<h3>مدیریت قیمت و بسته‌ها</h3>
+  <div class="notice">برای بسته‌های اینترنتی، شرکت را از فهرست انتخاب کنید؛ نام شبکه به‌صورت خودکار به بسته وصل می‌شود و در پنل کاربر زیر همان شبکه نمایش داده خواهد شد.</div>
+  <div class="field"><label>دسته</label><select id="newProdCat" onchange="gpPriceCategoryChanged()">${cats}</select></div>
+  <div class="field" id="newProdNetworkWrap"><label>شبکه</label><select id="newProdNetwork"></select></div>
+  <div class="field"><label>نام بسته / مقدار بسته</label><input id="newProdName" placeholder="مثلاً اینترنت 2GB"></div>
+  <div class="field"><label>قیمت افغانی</label><input id="newProdPrice" type="number" min="0" step="0.01" oninput="gpPricePreview()"></div>
+  <p id="gpPricePreview" class="muted">معادل تومان: —</p>
+  <button class="btn wide" onclick="gpSaveNewProduct()">افزودن بسته</button><button class="btn wide danger" style="margin-top:8px" onclick="gpDeleteAllProducts()">حذف تمام قیمت‌ها و بسته‌های آماده</button><hr>
+  ${gpPriceGroups.map(([k,n])=>`<h4>${n}</h4>${gpProducts.filter(x=>x.category===k).map(x=>`<div class="listitem"><div class="row between"><b>${esc(x.name)}</b><span class="tag">${gpIsActiveProduct(x)?'فعال':'غیرفعال'}</span></div><div class="field"><label>قیمت افغانی</label><input id="gpp_${x.id}" type="number" min="0" step="0.01" value="${x.price_afn}" oninput="this.nextElementSibling.textContent=gpMoneyBoth(this.value)"><small class="muted">${gpMoneyBoth(x.price_afn)}</small></div><p class="muted">قیمت ذخیره‌شده: ${gpMoneyBoth(x.price_afn)}</p><div class="row"><button class="btn small" onclick="gpUpdateProduct('${x.id}','${x.category}','${esc(x.name).replace(/'/g,"&#39;")}',${x.active})">ذخیره قیمت</button><button class="btn small secondary" onclick="gpToggleProduct('${x.id}','${x.category}','${esc(x.name).replace(/'/g,"&#39;")}',${!x.active},${x.price_afn})">${x.active?'غیرفعال':'فعال'}</button><button class="btn small danger" onclick="gpDeleteProduct('${x.id}')">حذف</button></div></div>`).join('')||'<p class="muted">بسته‌ای ثبت نشده.</p>'}`).join('')}`;
+  gpPriceCategoryChanged();
+}
+function gpPriceCategoryChanged(){
+  const cat=$('newProdCat')?.value,wrap=$('newProdNetworkWrap'),sel=$('newProdNetwork');if(!sel||!wrap)return;
+  const nets=gpNetworkFor(cat);
+  if(['netAfghan','netIran'].includes(cat)&&nets){wrap.style.display='block';sel.innerHTML=nets.map(n=>`<option value="${esc(n.name)}">${esc(n.name)}</option>`).join('');$('newProdName').placeholder='مثلاً اینترنت 2GB';}
+  else{wrap.style.display='none';sel.innerHTML='';$('newProdName').placeholder='نام کامل بسته را وارد کنید';}
+}
+function gpPricePreview(){const v=Number($('newProdPrice').value||0);$('gpPricePreview').textContent='قیمت: '+gpMoneyBoth(v);}
+async function gpSaveNewProduct(){
+  try{
+    const category=$('newProdCat').value,rawName=$('newProdName').value.trim(),price=Number($('newProdPrice').value);
+    if(category==='creditAfghan')return toast('برای کریدیت افغانستان قیمت ثابت تعیین نمی‌شود؛ کاربر مبلغ دلخواه را وارد می‌کند.');
+    if(!rawName||!Number.isFinite(price)||price<0)return toast('نام بسته و قیمت معتبر وارد کنید');
+    const isNet=['netAfghan','netIran'].includes(category),network=$('newProdNetwork')?.value||'';
+    const cleanName=isNet&&rawName.startsWith(network)?rawName.slice(network.length).replace(/^\s*[—-]\s*/,'').trim():rawName;
+    const name=isNet?`${network} — ${cleanName}`:cleanName;
+    const {error}=await sb.rpc('gp_admin_save_product',{p_id:null,p_category:category,p_name:name,p_price_afn:price,p_active:price>0});
+    if(error)throw error;toast('بسته و قیمت ذخیره شد');await adminRenderPrices();
+  }catch(e){toast('ذخیره بسته ناموفق: '+(e.message||e));}
+}
+async function gpUpdateProduct(id,cat,name,active){try{const price=Number($('gpp_'+id).value);if(!Number.isFinite(price)||price<0)return toast('قیمت نامعتبر');const {error}=await sb.rpc('gp_admin_save_product',{p_id:id,p_category:cat,p_name:name,p_price_afn:price,p_active:price>0});if(error)throw error;toast('ذخیره شد');adminRenderPrices();}catch(e){toast(e.message);}}
+async function gpToggleProduct(id,cat,name,active,price){try{const {error}=await sb.rpc('gp_admin_save_product',{p_id:id,p_category:cat,p_name:name,p_price_afn:price,p_active:active&&price>0});if(error)throw error;adminRenderPrices();}catch(e){toast(e.message);}}
+async function gpDeleteProduct(id){const ok=await showDialog('حذف بسته','آیا این بسته حذف شود؟','🗑','حذف','انصراف',true);if(!ok)return;try{const {error}=await sb.rpc('gp_admin_delete_product',{p_id:id});if(error)throw error;adminRenderPrices();}catch(e){toast(e.message);}}
+
+async function gpDeleteAllProducts(){
+  const ok=await showDialog('حذف تمام قیمت‌ها','تمام بسته‌ها و قیمت‌های ثبت‌شده حذف شوند؟ این کار برگشت‌پذیر نیست.','⚠️','حذف همه','انصراف',true);
+  if(!ok)return;
+  try{
+    const rows=[...gpProducts];
+    for(const p of rows){const {error}=await sb.rpc('gp_admin_delete_product',{p_id:p.id});if(error)throw new Error(`${p.name}: ${error.message}`);}
+    gpProducts=[];toast('تمام قیمت‌های آماده حذف شدند');await adminRenderPrices();
+  }catch(e){toast('حذف کامل نشد: '+(e.message||e));}
+}
+
+async function adminRenderCards(){const box=$('adminCardsBox');const {data:cards,error}=await sb.from('gp_cards').select('*').order('created_at');if(error)throw error;gpCards=cards||[];box.innerHTML=`<h3>کارت‌های بانکی</h3><div class="field"><label>نام بانک</label><input id="cBank"></div><div class="field"><label>شماره کارت</label><input id="cNumber"></div><div class="field"><label>نام صاحب کارت</label><input id="cHolder"></div><div class="field"><label>شبا</label><input id="cIban"></div><button class="btn wide" onclick="gpAddCard()">افزودن کارت</button><hr>${gpCards.map(c=>`<div class="listitem row between"><span>${esc(c.bank)} · ${esc(c.card_number)}</span><button class="btn small danger" onclick="gpRemoveCard('${c.id}')">حذف</button></div>`).join('')||'<p class="muted">کارتی ثبت نشده.</p>'}`;}
+async function gpAddCard(){try{const bank=$('cBank').value.trim(),number=$('cNumber').value.trim(),holder=$('cHolder').value.trim(),iban=$('cIban').value.trim();if(!bank||!number)return toast('بانک و شماره کارت');const {error}=await sb.from('gp_cards').insert({bank,card_number:number,holder,iban:iban||null,active:true});if(error)throw error;toast('کارت اضافه شد');adminRenderCards();}catch(e){toast(e.message);}}
+async function gpRemoveCard(id){const ok=await showDialog('حذف کارت','این کارت حذف شود؟','🗑','حذف','انصراف',true);if(!ok)return;try{await sb.from('gp_cards').delete().eq('id',id);adminRenderCards();}catch(e){toast(e.message);}}
+
+async function adminRenderSupport(){const box=$('adminSupportBox');const {data:sup,error}=await sb.from('gp_supports').select('*').order('sort_order');if(error)throw error;gpSupports=sup||[];box.innerHTML=`<h3>پشتیبان‌ها</h3><div class="field"><label>نام نمایشی</label><input id="supName"></div><div class="field"><label>واتساپ (با کد کشور)</label><input id="supWa" placeholder="+937xxxxxxxx"></div><div class="field"><label>تلگرام (بدون @)</label><input id="supTg"></div><button class="btn wide" onclick="gpAddSupport()">افزودن پشتیبان</button><hr>${gpSupports.map(s=>`<div class="listitem row between"><span>${esc(s.display_name)} · ${esc(s.whatsapp||'')} · ${esc(s.telegram||'')}</span><button class="btn small danger" onclick="gpRemoveSupport('${s.id}')">حذف</button></div>`).join('')||'<p class="muted">پشتیبانی ثبت نشده.</p>'}`;}
+async function gpAddSupport(){try{const display_name=$('supName').value.trim(),whatsapp=$('supWa').value.trim(),telegram=$('supTg').value.trim();if(!display_name||!whatsapp)return toast('نام و واتساپ');const {error}=await sb.from('gp_supports').insert({display_name,whatsapp,telegram:telegram||null,active:true});if(error)throw error;toast('اضافه شد');adminRenderSupport();}catch(e){toast(e.message);}}
+async function gpRemoveSupport(id){const ok=await showDialog('حذف پشتیبان','حذف شود؟','🗑','حذف','انصراف',true);if(!ok)return;try{await sb.from('gp_supports').delete().eq('id',id);adminRenderSupport();}catch(e){toast(e.message);}}
+
+async function adminRenderSettings(){const box=$('adminSettingsBox');const {data:st,error}=await sb.from('gp_settings').select('*').eq('id',true).single();if(error)throw error;box.innerHTML=`<h3>تنظیمات</h3><div class="field"><label>نرخ تبدیل (تومان به ازای ۱ افغانی)</label><input id="setRate" type="number" min="1" value="${st.toman_per_afn}"></div><button class="btn wide" onclick="gpSaveSettings()">ذخیره</button>`;}
+async function gpSaveSettings(){try{const rate=Number($('setRate').value);if(!Number.isFinite(rate)||rate<=0)return toast('نرخ معتبر');const {error}=await sb.from('gp_settings').update({toman_per_afn:rate}).eq('id',true);if(error)throw error;gpRate=rate;toast('ذخیره شد');}catch(e){toast(e.message);}}
+
+async function gpDeleteOrder(id){try{const {error}=await sb.rpc('gp_admin_delete_order',{p_order_id:id});if(error)throw error;await adminRenderOrders();toast('سفارش حذف شد');}catch(e){toast('حذف ناموفق: '+e.message);}}
+async function gpSetOrderStatus(id,status){try{const {data,error}=await sb.rpc('gp_admin_update_order',{p_order_id:id,p_status:status});if(error)throw error;if(data===false)throw new Error('سفارش به‌روزرسانی نشد');await adminRenderOrders();toast('وضعیت سفارش ثبت شد');}catch(e){toast('تغییر وضعیت ناموفق: '+(e.message||e));}}
+async function gpDeleteRequest(id){try{const {error}=await sb.rpc('gp_admin_delete_request',{p_request_id:id});if(error)throw error;await adminRenderRequests();toast('درخواست حذف شد');}catch(e){toast('حذف ناموفق: '+e.message);}}
+async function gpSetRequestStatus(id,status){try{const {error}=await sb.rpc('gp_admin_update_request',{p_request_id:id,p_status:status});if(error)throw error;await adminRenderRequests();toast('وضعیت درخواست تغییر کرد');}catch(e){toast('تغییر وضعیت ناموفق: '+(e.message||e));}}
+async function adminSetReceiptStatus(id,status){
+  try{
+    const {data,error}=await sb.from('gp_receipts').update({status}).eq('id',id).select('id').maybeSingle();
+    if(error)throw error;
+    if(!data?.id)throw new Error('هیچ فیشی تغییر نکرد؛ مجوز مدیر یا شناسه فیش را بررسی کنید.');
+    await adminRenderReceipts();
+    toast(status==='تایید شد'?'فیش تأیید شد':'فیش رد شد');
+  }catch(e){console.error('adminSetReceiptStatus:',e);toast('تغییر وضعیت ناموفق: '+(e.message||e));}
+}
+async function adminDeleteReceipt(id){
+  const ok=await showDialog('حذف فیش','این فیش برای همیشه حذف شود؟','🗑','حذف','انصراف',true);
+  if(!ok)return;
+  try{
+    const {data:row,error:readError}=await sb.from('gp_receipts').select('id,image_path').eq('id',id).maybeSingle();
+    if(readError)throw readError;
+    if(!row?.id)throw new Error('فیش پیدا نشد یا دسترسی حذف ندارید.');
+    const {data,error}=await sb.from('gp_receipts').delete().eq('id',id).select('id').maybeSingle();
+    if(error)throw error;
+    if(!data?.id)throw new Error('فیش از دیتابیس حذف نشد؛ مجوز DELETE مدیر را بررسی کنید.');
+    if(row.image_path){
+      const {error:storageError}=await sb.storage.from('gp_receipts').remove([row.image_path]);
+      if(storageError)console.warn('Receipt row deleted, but image cleanup failed:',storageError.message);
+    }
+    await adminRenderReceipts();
+    toast('فیش حذف شد');
+  }catch(e){console.error('adminDeleteReceipt:',e);toast('حذف ناموفق: '+(e.message||e));}
+}
+</script>
+</body>
+</html>
